@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان الإلكتروني التفاعلي - المبتدأ والخبر</title>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل مكتبة القصاصات الملونة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- تحميل مكتبة html2canvas لتحميل الشهادة كصورة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .certificate-font {
+            font-family: 'Amiri', serif;
+        }
+
+        /* تأثيرات حركية للأزرار والبطاقات */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* تصميم إطار الشهادة التقديرية */
+        .certificate-border {
+            background-color: #fffdf7;
+            background-image: radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#f59e0b 0.75px, #fffdf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            border: 10px double #d97706;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15), inset 0 0 0 4px #fef3c7;
+        }
+
+        /* إخفاء العناصر عند الطباعة باستثناء الشهادة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-container, #certificate-container * {
+                visibility: visible;
+            }
+            #certificate-container {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6 text-slate-800">
+
+    <!-- حاوية التطبيق الرئيسية -->
+    <main class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-sky-400 overflow-hidden transition-all duration-300">
+
+        <!-- ==================== 1. شاشة البداية (Start Screen) ==================== -->
+        <section id="start-screen" class="p-5 sm:p-8 flex flex-col items-center text-center animate-pop">
+            
+            <!-- صورة العنوان الرئيسية مع Fallback أنيق -->
+            <div class="w-full max-w-2xl rounded-2xl overflow-hidden shadow-xl border-4 border-amber-400 mb-6 bg-gradient-to-r from-sky-600 via-blue-700 to-indigo-800 relative">
+                <img 
+                    src="image_6bedd7.jpg" 
+                    alt="الامتحان الإلكتروني التفاعلي - الموضوع: المبتدأ والخبر - إعداد: أ. بشير حميد" 
+                    class="w-full h-auto object-cover block"
+                    onerror="this.style.display='none'; document.getElementById('banner-fallback').classList.remove('hidden');"
+                >
+                <!-- بديل جمالي في حال عدم توفر ملف الصورة محلياً -->
+                <div id="banner-fallback" class="hidden p-8 text-white flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 via-sky-500 to-emerald-500">
+                    <span class="bg-amber-400 text-blue-950 font-extrabold px-4 py-1 rounded-full text-sm mb-3 shadow">الصف الخامس الابتدائي</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mb-2 drop-shadow-md">الامتحان الإلكتروني التفاعلي</h1>
+                    <div class="bg-red-600 text-white font-extrabold text-xl sm:text-2xl px-6 py-2 rounded-xl border-2 border-amber-300 shadow-lg my-2">
+                        الموضوع: المبتدأ والخبر
+                    </div>
+                    <p class="mt-2 bg-white text-blue-900 font-bold px-5 py-1 rounded-full text-base shadow">إعداد: أ. بشير حميد</p>
+                </div>
+            </div>
+
+            <!-- معلومات سريعة عن الاختبار -->
+            <div class="flex flex-wrap justify-center gap-3 mb-6 text-sm sm:text-base font-bold">
+                <span class="bg-sky-100 text-sky-800 px-4 py-2 rounded-xl border border-sky-300 flex items-center gap-2">
+                    📝 عدد الأسئلة: 10
+                </span>
+                <span class="bg-emerald-100 text-emerald-800 px-4 py-2 rounded-xl border border-emerald-300 flex items-center gap-2">
+                    ⭐ الدرجة الكلية: 10
+                </span>
+                <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-xl border border-amber-300 flex items-center gap-2">
+                    🏆 شهادة تفوق للحاصلين على 9 أو 10
+                </span>
+            </div>
+
+            <!-- حقل إدخال اسم الطالب -->
+            <div class="w-full max-w-md mb-6">
+                <label for="student-name" class="block text-right text-lg font-extrabold text-slate-700 mb-2">
+                    ✍️ اكتب اسمك الثلاثي هنا (ليُكتب في الشهادة التقديرية):
+                </label>
+                <input 
+                    type="text" 
+                    id="student-name" 
+                    placeholder="مثال: علي محمد حسين" 
+                    class="w-full px-5 py-3.5 text-lg font-bold text-slate-800 bg-slate-50 border-2 border-sky-400 rounded-2xl focus:outline-none focus:ring-4 focus:ring-sky-200 focus:border-sky-600 transition-all text-center shadow-inner"
+                >
+                <!-- رسالة تنبيه مخصصة بدلاً من alert -->
+                <p id="name-error" class="hidden text-red-600 font-bold text-sm mt-2 bg-red-50 py-1.5 px-3 rounded-lg border border-red-200">
+                    ⚠️ يرجى كتابة اسمك أولاً قبل بدء الاختبار!
+                </p>
+            </div>
+
+            <!-- زر بدء الاختبار -->
+            <button 
+                id="start-btn"
+                onclick="startQuiz()"
+                class="animate-float bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 active:scale-95 text-white text-2xl font-black py-4 px-12 rounded-2xl shadow-lg shadow-green-500/40 border-b-4 border-green-800 transition-all cursor-pointer flex items-center gap-3"
+            >
+                <span>بدء الاختبار</span>
+                <span class="text-2xl">🚀</span>
+            </button>
+        </section>
+
+        <!-- ==================== 2. شاشة الأسئلة (Quiz Screen) ==================== -->
+        <section id="quiz-screen" class="hidden p-5 sm:p-8">
+            
+            <!-- الشريط العلوي: التقدم والدرجة -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-4 rounded-2xl border-2 border-slate-200 mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="bg-sky-600 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-sm sm:text-base">
+                        السؤال <span id="current-q-num">1</span> من 10
+                    </span>
+                    <span id="display-student-name" class="text-slate-600 font-bold text-sm hidden sm:inline-block"></span>
+                </div>
+
+                <div class="flex items-center gap-2 bg-amber-100 border border-amber-300 px-4 py-1.5 rounded-xl">
+                    <span class="text-amber-800 font-extrabold text-sm sm:text-base">الدرجة:</span>
+                    <span id="current-score" class="text-xl font-black text-emerald-700">0</span>
+                    <span class="text-amber-800 font-bold text-sm">/ 10</span>
+                </div>
+            </div>
+
+            <!-- شريط التقدم المرئي -->
+            <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden mb-6 p-0.5">
+                <div id="progress-bar" class="bg-gradient-to-l from-sky-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+            </div>
+
+            <!-- بطاقة نص السؤال -->
+            <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
+                <h2 id="question-text" class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed">
+                    <!-- يتم حقن نص السؤال هنا -->
+                </h2>
+            </div>
+
+            <!-- قائمة الخيارات الأربعة -->
+            <div id="options-container" class="grid grid-cols-1 gap-3.5 mb-6">
+                <!-- يتم حقن أزرار الخيارات هنا -->
+            </div>
+
+            <!-- رسالة التغذية الراجعة الفورية -->
+            <div id="feedback-box" class="hidden p-4 rounded-2xl font-extrabold text-center text-lg mb-5 transition-all"></div>
+
+            <!-- زر الانتقال للسؤال التالي -->
+            <div class="flex justify-end">
+                <button 
+                    id="next-btn"
+                    onclick="nextQuestion()"
+                    class="hidden bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white text-lg font-extrabold py-3.5 px-8 rounded-2xl shadow-lg border-b-4 border-blue-900 transition-all cursor-pointer flex items-center gap-2"
+                >
+                    <span id="next-btn-text">السؤال التالي</span>
+                    <span>⬅️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. شاشة النتيجة والشهادة (Result Screen) ==================== -->
+        <section id="result-screen" class="hidden p-5 sm:p-8 text-center animate-pop">
+            
+            <!-- ملخص النتيجة -->
+            <div id="score-summary" class="mb-6">
+                <div id="result-badge" class="inline-block text-5xl mb-3">🏆</div>
+                <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-2"></h2>
+                <p id="result-subtitle" class="text-lg font-bold text-slate-600 mb-4"></p>
+                
+                <div class="inline-flex items-center justify-center gap-3 bg-slate-100 border-2 border-slate-300 px-8 py-3 rounded-2xl shadow-inner">
+                    <span class="text-lg font-extrabold text-slate-700">نتيجتك النهائية:</span>
+                    <span id="final-score" class="text-3xl font-black text-emerald-600">10</span>
+                    <span class="text-xl font-extrabold text-slate-700">من 10</span>
+                </div>
+            </div>
+
+            <!-- الشهادة التقديرية (تظهر فقط لمن حصل على 9 أو 10) -->
+            <div id="certificate-wrapper" class="hidden my-6">
+                <div id="certificate-container" class="certificate-border rounded-2xl p-6 sm:p-10 mx-auto max-w-2xl relative text-center">
+                    <!-- زوايا زخرفية -->
+                    <div class="text-amber-600 text-2xl sm:text-3xl mb-1">﷽</div>
+                    <div class="inline-block bg-amber-500 text-white font-bold px-4 py-1 rounded-full text-xs sm:text-sm mb-3 shadow">
+                        وزارة التربية • الصف الخامس الابتدائي
+                    </div>
+                    
+                    <h3 class="certificate-font text-3xl sm:text-5xl font-bold text-red-700 mb-3 drop-shadow-sm">
+                        شهادة تقدير وتفوق
+                    </h3>
+                    
+                    <p class="text-base sm:text-lg font-bold text-slate-700 mb-2">
+                        تُمنح هذه الشهادة بكل فخر واعتزاز إلى التلميذ(ة) المتفوق(ة):
+                    </p>
+                    
+                    <div class="my-3 py-2 px-6 bg-amber-100/80 border-y-2 border-amber-500 inline-block rounded-lg">
+                        <span id="cert-student-name" class="text-2xl sm:text-3xl font-black text-blue-900"></span>
+                    </div>
+                    
+                    <p class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed mt-2">
+                        وذلك لتفوقه(ا) وتميزه(ا) في <strong>الامتحان الإلكتروني التفاعلي</strong> لمادة قواعد اللغة العربية
+                        <br>
+                        <span class="text-emerald-700 font-extrabold">(موضوع: المبتدأ والخبر المفرد)</span>
+                        <br>
+                        وحصوله(ا) على درجة <span id="cert-score" class="text-red-600 font-black text-xl">10 / 10</span> بتقدير <span class="text-amber-700 font-black">ممتاز</span>.
+                    </p>
+
+                    <div class="mt-6 pt-4 border-t border-amber-300 flex items-center justify-between text-sm sm:text-base font-extrabold text-slate-800 px-2 sm:px-6">
+                        <div class="text-right">
+                            <p class="text-slate-500 text-xs">التاريخ</p>
+                            <p id="cert-date"></p>
+                        </div>
+                        <div class="text-3xl">🎖️</div>
+                        <div class="text-left">
+                            <p class="text-slate-500 text-xs">معلم المادة</p>
+                            <p class="text-blue-900">إعداد: أ. بشير حميد</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالشهادة -->
+                <div class="no-print flex flex-wrap justify-center gap-3 mt-5">
+                    <button 
+                        onclick="downloadCertificate()"
+                        class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold py-3 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-2"
+                    >
+                        <span>📥 تحميل الشهادة كصورة</span>
+                    </button>
+                    <button 
+                        onclick="window.print()"
+                        class="bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold py-3 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-2"
+                    >
+                        <span>🖨️ طباعة الشهادة</span>
+                    </button>
+                </div>
+
+                <!-- قسم قناة التلكرام أسفل الشهادة التقديرية -->
+                <div class="no-print mt-6 p-5 bg-sky-50 border-2 border-sky-200 rounded-2xl max-w-xl mx-auto shadow-sm">
+                    <p class="text-slate-800 font-extrabold text-base sm:text-lg mb-3">
+                        لمزيد من الامتحانات، انضم لقناة الأستاذ من خلال الضغط على الزر التالي:
+                    </p>
+                    <a 
+                        href="https://t.me/sm_3rd" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-95 text-white font-black text-base sm:text-lg py-3 px-7 rounded-xl shadow-md shadow-sky-500/30 border-b-4 border-blue-800 transition-all"
+                    >
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>انضم لقناة الأستاذ على التلكرام</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- زر إعادة الاختبار -->
+            <div class="no-print mt-6">
+                <button 
+                    onclick="restartQuiz()"
+                    class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-lg font-extrabold py-3.5 px-8 rounded-2xl shadow-lg border-b-4 border-teal-800 transition-all cursor-pointer inline-flex items-center gap-2"
+                >
+                    <span>🔄 إعادة الاختبار مرة أخرى</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="no-print mt-4 text-center text-slate-600 font-bold text-sm">
+        قواعد اللغة العربية • الصف الخامس الابتدائي • إعداد: أ. بشير حميد
+    </footer>
+
+    <script>
+        // ==================== 1. قاعدة بيانات الأسئلة العشرة (بتوزيع متنوع للإجابات الصحيحة) ====================
+        const questions = [
+            {
+                question: "1. الجملة التي تتكون من مبتدأ وخبر مفرد هي:",
+                options: [
+                    "أ) العِلْمُ نُورٌ",
+                    "ب) كَتَبَ الطَّالِبُ الدَّرْسَ",
+                    "ج) يَقْرَأُ أَحْمَدُ القِصَّةَ",
+                    "د) اقْرَأْ العِلْمَ"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "2. علامة رفع المبتدأ المفرد والخبر المفرد الأصلية هي:",
+                options: [
+                    "أ) الفتحة",
+                    "ب) الكسرة",
+                    "ج) السكون",
+                    "د) الضمة"
+                ],
+                correctIndex: 3
+            },
+            {
+                question: "3. \"السَّمَاء صَافِيَة\"، الضبط الصحيح لآخر كلمتي (السَّمَاء - صَافِيَة) هو:",
+                options: [
+                    "أ) السَّمَاءَ صَافِيَةً",
+                    "ب) السَّمَاءُ صَافِيَةٌ",
+                    "ج) السَّمَاءُ صَافِيَةَ",
+                    "د) السَّمَاءِي صَافِيَةٍ"
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "4. \"الطَّالِبُ المَاهِرُ نَاجِحٌ\"، الخبر في الجملة السابقة هو:",
+                options: [
+                    "أ) الطالب",
+                    "ب) الماهر",
+                    "ج) ناجح",
+                    "د) لا يوجد خبر"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "5. \"الوَطَنُ غَالٍ\"، كلمة (الوَطَنُ) تُعرب:",
+                options: [
+                    "أ) مبتدأً مرفوعاً وعلامة رفعه الضمة",
+                    "ب) فاعلاً مرفوعاً",
+                    "ج) مفعولاً به منصوباً",
+                    "د) خبراً مرفوعاً"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "6. ضَع الخبَرَ المناسب مضبوطاً بالشكل: \"الكِتَابُ ......\":",
+                options: [
+                    "أ) مُفِيداً",
+                    "ب) مُفِيدٍ",
+                    "ج) مُفِيدَ",
+                    "د) مُفِيدٌ"
+                ],
+                correctIndex: 3
+            },
+            {
+                question: "7. \"الشَّجَرَةُ المُثْمِرَةُ عَالِيَةٌ\"، كلمة (عَالِيَةٌ) إعرابها الصحيح:",
+                options: [
+                    "أ) مفعول به",
+                    "ب) صفة للشجرة",
+                    "ج) خبر مرفوع",
+                    "د) فاعل"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "8. الجملة التي تحتوي على خطأ:",
+                options: [
+                    "أ) الصَّادِقُ مَحْبُوبٌ",
+                    "ب) البَحْرُ وَاسِعاً",
+                    "ج) الزَّهْرَةُ جَمِيلَةٌ",
+                    "د) العَامِلُ نَشِيطٌ"
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "9. \"القَادِمُ مِنَ السَّفَرِ سَعِيدٌ\"، المبتدأ هو ...... والخبر هو ......:",
+                options: [
+                    "أ) القَادِمُ / سَعِيدٌ",
+                    "ب) القَادِمُ / مِنَ",
+                    "ج) القَادِمُ / السَّفَرِ",
+                    "د) السَّفَرِ / سَعِيدٌ"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "10. \"الحَق وَاضِح\"، الحركة الإعرابية على كلمة (الحَق) هي:",
+                options: [
+                    "أ) الفتحة",
+                    "ب) الكسرة",
+                    "ج) السكون",
+                    "د) الضمة"
+                ],
+                correctIndex: 3
+            }
+        ];
+
+        // ==================== 2. متغيرات الحالة ====================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let studentName = "";
+        let answered = false;
+
+        // ==================== 3. نظام المؤثرات الصوتية (Web Audio API) ====================
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // صوت إجابة صحيحة لطيف
+        function playCorrectSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                gain.gain.setValueAtTime(0.25, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.35);
+            });
+        }
+
+        // صوت إجابة خاطئة خفيف
+        function playWrongSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.3);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.35);
+        }
+
+        // صوت احتفالات وتصفيق وموسيقى فوز لمدة 3 ثوانٍ
+        function playCelebrationSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+
+            // 1. لحن احتفالي (Fanfare)
+            const melody = [
+                { freq: 523.25, time: 0.0, dur: 0.15 },  // C5
+                { freq: 523.25, time: 0.18, dur: 0.15 }, // C5
+                { freq: 523.25, time: 0.36, dur: 0.15 }, // C5
+                { freq: 659.25, time: 0.55, dur: 0.35 }, // E5
+                { freq: 587.33, time: 0.95, dur: 0.25 }, // D5
+                { freq: 659.25, time: 1.25, dur: 0.25 }, // E5
+                { freq: 783.99, time: 1.55, dur: 0.5 },  // G5
+                { freq: 1046.50, time: 2.1, dur: 0.8 }   // C6
+            ];
+
+            melody.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(note.freq, now + note.time);
+                gain.gain.setValueAtTime(0.3, now + note.time);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + note.time + note.dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + note.time);
+                osc.stop(now + note.time + note.dur);
+            });
+
+            // 2. محاكاة صوت تصفيق الجمهور (Filtered White Noise Bursts)
+            const bufferSize = audioCtx.sampleRate * 3;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                // تذبذب يحاكي تصفيق الأيدي المتكرر
+                const clapEnvelope = Math.sin(i / 450) * Math.sin(i / 1200);
+                output[i] = (Math.random() * 2 - 1) * Math.abs(clapEnvelope);
+            }
+
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1200;
+            filter.Q.value = 0.8;
+
+            const clapGain = audioCtx.createGain();
+            clapGain.gain.setValueAtTime(0.35, now);
+            clapGain.gain.exponentialRampToValueAtTime(0.01, now + 3.0);
+
+            whiteNoise.connect(filter);
+            filter.connect(clapGain);
+            clapGain.connect(audioCtx.destination);
+
+            whiteNoise.start(now);
+            whiteNoise.stop(now + 3.0);
+        }
+
+        // ==================== 4. تأثيرات القصاصات المتطايرة (Confetti) ====================
+        // قصاصات لمدة ثانية واحدة عند الإجابة الصحيحة
+        function triggerShortConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    ticks: 90 // تدوم حوالي ثانية واحدة
+                });
+            }
+        }
+
+        // قصاصات احتفالية ملونة متطايرة لمدة 3 ثوانٍ عند الحصول على 9 أو 10
+        function triggerCelebrationConfetti() {
+            if (typeof confetti !== 'function') return;
+            const duration = 3000; // 3 ثوانٍ بالضبط
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7']
+                });
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // ==================== 5. منطق سير الاختبار ====================
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name');
+            const nameError = document.getElementById('name-error');
+            studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-500', 'animate-shake');
+                setTimeout(() => nameInput.classList.remove('animate-shake'), 400);
+                nameInput.focus();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            initAudio();
+
+            // تصفير البيانات
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('current-score').textContent = score;
+            document.getElementById('display-student-name').textContent = `👤 الطالب: ${studentName}`;
+
+            // تبديل الشاشات
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const q = questions[currentQuestionIndex];
+
+            // تحديث العدادات وشريط التقدم
+            document.getElementById('current-q-num').textContent = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // عرض نص السؤال
+            document.getElementById('question-text').textContent = q.question;
+
+            // إخفاء التغذية الراجعة وزر التالي
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = "hidden p-4 rounded-2xl font-extrabold text-center text-lg mb-5 transition-all";
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.classList.add('hidden');
+            document.getElementById('next-btn-text').textContent = 
+                (currentQuestionIndex === questions.length - 1) ? "عرض النتيجة النهائية" : "السؤال التالي";
+
+            // بناء أزرار الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "option-btn w-full text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 hover:border-sky-400 text-lg sm:text-xl font-bold text-slate-800 shadow-sm transition-all cursor-pointer flex items-center justify-between";
+                btn.innerHTML = `<span>${optionText}</span>`;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('.option-btn');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            // تعطيل جميع الأزرار بعد الاختيار
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:border-sky-400', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+            });
+
+            if (selectedIndex === q.correctIndex) {
+                // إجابة صحيحة: حدود خضراء وخلفية خضراء فاتحة جداً دون علامة صح
+                score++;
+                document.getElementById('current-score').textContent = score;
+
+                selectedBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                selectedBtn.style.border = '2.5px solid #16a34a';
+                selectedBtn.style.backgroundColor = '#f0fdf4';
+                selectedBtn.style.color = '#14532d';
+                selectedBtn.classList.add('shadow-md', 'scale-[1.01]');
+
+                feedbackBox.textContent = "🌟 أحسنت! إجابة صحيحة وموفقة (+1 درجة)";
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('bg-emerald-100', 'text-emerald-800', 'border-2', 'border-emerald-400');
+
+                playCorrectSound();
+                triggerShortConfetti(); // قصاصات لمدة ثانية
+            } else {
+                // إجابة خاطئة: حدود حمراء وخلفية حمراء فاتحة جداً
+                selectedBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                selectedBtn.style.border = '2.5px solid #dc2626';
+                selectedBtn.style.backgroundColor = '#fef2f2';
+                selectedBtn.style.color = '#7f1d1d';
+                selectedBtn.classList.add('animate-shake');
+
+                // إظهار الإجابة الصحيحة بحدود خضراء وخلفية خضراء فاتحة جداً دون علامة صح
+                const correctBtn = allButtons[q.correctIndex];
+                correctBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+                correctBtn.style.border = '2.5px solid #16a34a';
+                correctBtn.style.backgroundColor = '#f0fdf4';
+                correctBtn.style.color = '#14532d';
+
+                feedbackBox.textContent = "💡 إجابة خاطئة! لاحظ الإجابة الصحيحة المحددة بالإطار الأخضر.";
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('bg-red-100', 'text-red-800', 'border-2', 'border-red-400');
+
+                playWrongSound();
+            }
+
+            // إظهار زر التالي
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            const certWrapper = document.getElementById('certificate-wrapper');
+            const resultBadge = document.getElementById('result-badge');
+            const resultTitle = document.getElementById('result-title');
+            const resultSubtitle = document.getElementById('result-subtitle');
+
+            if (score >= 9) {
+                // التفوق (9 أو 10 درجات)
+                resultBadge.textContent = "🏆🎉";
+                resultTitle.textContent = `مبارك لك التفوق يا بطل، ${studentName}!`;
+                resultSubtitle.textContent = "لقد أتقنت درس (المبتدأ والخبر) بامتياز واستحققت شهادة التقدير.";
+                
+                // تعبئة بيانات الشهادة
+                document.getElementById('cert-student-name').textContent = studentName;
+                document.getElementById('cert-score').textContent = `${score} / 10`;
+                const today = new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('cert-date').textContent = today;
+
+                certWrapper.classList.remove('hidden');
+
+                // إطلاق القصاصات لمدة 3 ثوانٍ مع صوت الاحتفالات
+                playCelebrationSound();
+                triggerCelebrationConfetti();
+            } else {
+                // أقل من 9 درجات
+                certWrapper.classList.add('hidden');
+                resultBadge.textContent = "📚💪";
+                resultTitle.textContent = `محاولة جيدة يا ${studentName}!`;
+                resultSubtitle.textContent = "تحتاج إلى الحصول على 9 أو 10 درجات للحصول على الشهادة التقديرية. راجع الدرس وحاول مرة أخرى!";
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // تحميل الشهادة كصورة PNG
+        function downloadCertificate() {
+            const certElement = document.getElementById('certificate-container');
+            if (typeof html2canvas === 'function') {
+                html2canvas(certElement, { scale: 2, useCORS: true }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `شهادة_تقدير_${studentName.replace(/\s+/g, '_')}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            }
+        }
+    </script>
+</body>
+</html>
