@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة الاختبارات الالكترونية - الضمائر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c1f38;
+      --navy-2: #153156;
+      --emerald: #0f9d58;
+      --emerald-dark: #065f46;
+      --emerald-soft: #e7f8ef;
+      --emerald-border: #22b56c;
+      --gold: #d99b26;
+      --gold-light: #f6d365;
+      --gold-soft: #fff8e7;
+      --red-soft: #fdecec;
+      --red-border: #e05a5a;
+      --red-text: #a61c1c;
+      --wa-bg: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 55%, #86efac 100%);
+      --wa-hover: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #4ade80 100%);
+      --wa-border: #22c55e;
+      --wa-text: #064e3b;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #d8e1ee;
+      --text: #0f233c;
+      --muted: #5b6d85;
+      --font-main: 'Cairo', 'Tajawal', sans-serif;
+      --font-ui: 'Tajawal', 'Cairo', sans-serif;
+      --font-quran: 'Amiri', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: linear-gradient(180deg, #eef3fa 0%, #f7f9fc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    /* Full-screen confetti overlay canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Radiant Luminous Top Header */
+    .top-header {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(56, 189, 248, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 52% 92%, rgba(251, 191, 36, 0.26) 0%, transparent 48%),
+        linear-gradient(125deg, #0b1d3a 0%, #133b6b 42%, #0e5a6f 76%, #143659 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow:
+        0 18px 38px rgba(12, 31, 56, 0.22),
+        0 0 28px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      border-bottom: 4px solid #f5b942;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.13) 48%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .top-header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-title {
+      font-size: clamp(1.48rem, 3vw, 2.12rem);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(125, 211, 252, 0.35);
+    }
+
+    .brand-sub {
+      color: #fde68a;
+      font-family: var(--font-ui);
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 4px;
+      text-shadow: 0 1px 8px rgba(251, 191, 36, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(12, 31, 56, 0.14);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5b942 0%, #d99b26 100%);
+      color: #0c1f38;
+      font-weight: 800;
+      border: 1px solid #c58616;
+    }
+
+    .btn-whatsapp {
+      background: var(--wa-bg);
+      color: var(--wa-text);
+      border: 1.5px solid var(--wa-border);
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: var(--wa-hover);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .wa-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Hero Summary Banner */
+    .hero-banner {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 35, 60, 0.06);
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-summary-box {
+      background: #f8fbff;
+      border: 1.5px solid #cbd9ec;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .student-label {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .student-name-val {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .cumulative-row {
+      border-top: 1px solid #dce6f3;
+      padding-top: 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cumulative-label {
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cumulative-score {
+      font-family: var(--font-ui);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald);
+      direction: ltr;
+    }
+
+    .hero-content-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid #9be3be;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 5px 15px;
+      border-radius: 999px;
+    }
+
+    .hero-heading {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .hero-desc {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      color: #384960;
+      line-height: 1.8;
+    }
+
+    .hero-desc strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .hero-desc .hl-emerald {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .hero-desc .hl-gold {
+      color: #c2820a;
+      font-weight: 800;
+    }
+
+    /* Exams Grid */
+    .exams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .exam-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 26px rgba(15, 35, 60, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(15, 35, 60, 0.1);
+    }
+
+    .exam-card.locked {
+      background: #f9fbfe;
+      opacity: 0.9;
+    }
+
+    .card-top-badges {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-status-open {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill-status-locked {
+      background: var(--gold-soft);
+      color: #9b6500;
+      border: 1px solid #f0cb78;
+    }
+
+    .pill-teacher {
+      background: #edf3fc;
+      color: var(--navy);
+      border: 1px solid #c9d8ee;
+    }
+
+    .medal-wrap {
+      position: relative;
+      margin: 6px 0 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .medal-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(12, 31, 56, 0.16);
+      border: 4px solid #ffffff;
+    }
+
+    .medal-ribbon {
+      margin-top: -10px;
+      padding: 2px 18px 4px;
+      border-radius: 0 0 12px 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      border: 2px solid #ffffff;
+      border-top: none;
+    }
+
+    .exam-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .exam-teacher-line {
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      margin-bottom: 12px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f4f7fb;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+
+    .score-note {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      min-height: 24px;
+    }
+
+    .card-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    @media (max-width: 720px) {
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Name Gate Panel */
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(15, 35, 60, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .name-gate-box {
+      max-width: 560px;
+      margin: 24px auto;
+      text-align: center;
+    }
+
+    .name-input {
+      width: 100%;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.8px solid #c5d3e6;
+      margin: 14px 0 10px;
+      outline: none;
+      text-align: center;
+    }
+
+    .name-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(12, 31, 56, 0.1);
+    }
+
+    .error-msg {
+      color: var(--red-text);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+
+    /* Active Exam Top Bar */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 8px 22px rgba(15, 35, 60, 0.08);
+    }
+
+    .timer-badge {
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 7px 14px;
+      border-radius: 12px;
+    }
+
+    .timer-badge.danger {
+      background: var(--red-text);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* Question Card & 2-Column Options */
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid #cbd7e8;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 35, 60, 0.05);
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-section-tag {
+      background: var(--emerald-soft);
+      color: #0b6e3e;
+      border: 1px solid #9be3be;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .q-num-pill {
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-family: var(--font-main);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .q-text .quran-ayah {
+      font-family: var(--font-quran);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: right;
+      background: #ffffff;
+      border: 1.5px solid #cbd7e8;
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .opt-card:hover:not(:disabled):not(.disabled-opt) {
+      border-color: var(--navy);
+      background: #f5f9ff;
+      transform: translateY(-1px);
+    }
+
+    .opt-card.locked-unselected {
+      opacity: 0.62;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+
+    .opt-card.selected {
+      border: 2px solid var(--emerald);
+      background: var(--emerald-soft);
+      color: #085c32;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .opt-card.review-correct {
+      border: 2px solid var(--emerald);
+      background: var(--emerald-soft);
+      color: #095c33;
+      font-weight: 700;
+    }
+
+    .opt-card.review-wrong {
+      border: 2px solid var(--red-border);
+      background: var(--red-soft);
+      color: var(--red-text);
+      font-weight: 700;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-card.selected .opt-letter,
+    .opt-card.review-correct .opt-letter {
+      background: var(--emerald);
+    }
+
+    .opt-card.review-wrong .opt-letter {
+      background: var(--red-border);
+    }
+
+    .opt-label-text {
+      flex: 1;
+    }
+
+    .review-status-tag {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .tag-ok {
+      background: #c8f2dc;
+      color: #085c32;
+    }
+
+    .tag-bad {
+      background: #fad2d2;
+      color: var(--red-text);
+    }
+
+    .lock-hint {
+      margin-top: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* Result & Distinguished Large Certificate */
+    .result-box {
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 10px 0;
+    }
+
+    .wa-note {
+      font-family: var(--font-ui);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: inline-block;
+      margin: 16px auto 14px;
+    }
+
+    .certificate-frame {
+      position: relative;
+      margin: 18px auto 26px;
+      max-width: 920px;
+      width: 100%;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(246, 211, 101, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 88% 86%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+        linear-gradient(155deg, #fffef9 0%, #fdf6e3 50%, #fbf0d1 100%);
+      border: 5px double #b88014;
+      border-radius: 28px;
+      padding: 44px 36px;
+      box-shadow:
+        0 22px 50px rgba(12, 31, 56, 0.16),
+        0 0 0 6px #ffffff,
+        0 0 0 8px #0c1f38;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .certificate-frame {
+        padding: 32px 18px;
+      }
+    }
+
+    .cert-corner {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-color: #c58a17;
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .cert-corner.tl { top: 14px; right: 14px; border-width: 4px 4px 0 0; border-top-right-radius: 14px; }
+    .cert-corner.tr { top: 14px; left: 14px; border-width: 4px 0 0 4px; border-top-left-radius: 14px; }
+    .cert-corner.bl { bottom: 14px; right: 14px; border-width: 0 4px 4px 0; border-bottom-right-radius: 14px; }
+    .cert-corner.br { bottom: 14px; left: 14px; border-width: 0 0 4px 4px; border-bottom-left-radius: 14px; }
+
+    .cert-top-seal {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047 0%, #d99b26 65%, #9a6708 100%);
+      color: #0c1f38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(184, 128, 20, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+      border: 4px solid #fffbeb;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fde68a;
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1.5px solid #d99b26;
+    }
+
+    .cert-title {
+      font-family: var(--font-quran);
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .cert-subtitle {
+      font-family: var(--font-ui);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #9a6708;
+      margin-bottom: 18px;
+    }
+
+    .cert-intro {
+      font-family: var(--font-main);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #2c3e55;
+    }
+
+    .cert-student-ribbon {
+      margin: 16px auto 18px;
+      max-width: 640px;
+      background: linear-gradient(135deg, #ffffff 0%, #f4fbf7 100%);
+      border: 2.5px solid var(--emerald);
+      border-radius: 18px;
+      padding: 14px 24px;
+      box-shadow: 0 8px 20px rgba(15, 157, 88, 0.12);
+    }
+
+    .cert-student {
+      font-family: var(--font-main);
+      font-size: clamp(1.65rem, 3.3vw, 2.3rem);
+      font-weight: 900;
+      color: var(--emerald-dark);
+    }
+
+    .cert-score-box {
+      font-family: var(--font-main);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .cert-footer-row {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1.5px dashed #cfa03b;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cert-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintable, #certificatePrintable * {
+        visibility: visible;
+      }
+      #certificatePrintable {
+        position: fixed;
+        inset: 16px;
+        max-width: 100%;
+        box-shadow: none;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">موسوعة الاختبارات الالكترونية - الضمائر</h1>
+        <div class="brand-sub">الصف الأول المتوسط - أ. بشير حميد</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="btnHome">الرئيسية</button>
+        <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
+          <span class="wa-icon-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </span>
+          <span>قناة الواتساب</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Exams View -->
+    <section id="viewHome">
+      <div class="hero-banner">
+        <div class="student-summary-box">
+          <div>
+            <div class="student-label">اسم الطالب المسجل</div>
+            <div class="student-name-val" id="heroStudentName">لم يُسجّل بعد</div>
+          </div>
+          <div class="cumulative-row">
+            <span class="cumulative-label">المجموع التراكمي:</span>
+            <span class="cumulative-score" id="heroCumulativeScore">0 / 100</span>
+          </div>
+          <button type="button" class="btn btn-navy" id="btnOpenNameModal" style="width: 100%;">
+            إدخال / تعديل الاسم الثلاثي
+          </button>
+        </div>
+
+        <div class="hero-content-side">
+          <span class="hero-pill">الصف الأول المتوسط - أ. بشير حميد • 5 اختبارات تفاعلية × 20 درجة</span>
+          <h2 class="hero-heading">اختر اختبارك الإلكتروني وابدأ التحدي في قواعد الضمائر</h2>
+          <p class="hero-desc">
+            يُشترط إدخال <strong>الاسم الثلاثي</strong> لبدء الاختبار. مدة كل اختبار <strong>20 دقيقة</strong> لـ <strong>20 سؤالاً</strong>، ولا يُفتح الاختبار اللاحق إلا بعد إكمال السابق والحصول على درجة <span class="hl-emerald">فوق 15</span> (16 من 20 فما فوق). كما يحصل المتفوقون (18 فما فوق) على <span class="hl-gold">شهادة تقديرية</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="exams-grid" id="examsGrid"></div>
+    </section>
+
+    <!-- Student Triple Name Gate View -->
+    <section id="viewNameGate" class="panel name-gate-box hidden">
+      <h2 id="gateExamTitle" style="color: var(--navy); font-weight: 800;"></h2>
+      <p style="color: var(--muted); margin-top: 6px;">الصف الأول المتوسط - أ. بشير حميد • مدة الاختبار 20 دقيقة (20 درجة)</p>
+      <label for="studentFullName" style="display: block; margin-top: 14px; font-weight: 700;">أدخل اسمك الثلاثي (ثلاث كلمات على الأقل):</label>
+      <input type="text" id="studentFullName" class="name-input" placeholder="مثال: أحمد علي حسين" autocomplete="name" />
+      <div class="error-msg" id="nameErrorMsg"></div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" class="btn btn-emerald" id="btnConfirmStart">حفظ وبدء الاختبار</button>
+        <button type="button" class="btn btn-outline" id="btnCancelGate">رجوع</button>
+      </div>
+    </section>
+
+    <!-- Active Exam View -->
+    <section id="viewExam" class="hidden">
+      <div class="exam-topbar">
+        <div>
+          <strong id="activeExamHeading" style="color: var(--navy); font-size: 1.05rem;"></strong>
+          <div id="activeStudentSub" style="font-size: 0.88rem; color: var(--muted);"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="chip" id="qProgressChip">السؤال 1 من 20</span>
+          <div class="timer-badge" id="timerDisplay">20:00</div>
+        </div>
+      </div>
+
+      <div id="singleQuestionContainer"></div>
+
+      <div class="nav-controls">
+        <button type="button" class="btn btn-outline" id="btnPrevQ">السابق</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-navy" id="btnNextQ">التالي</button>
+          <button type="button" class="btn btn-emerald hidden" id="btnFinishExam">إنهاء الاختبار وتسليم الإجابات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result & Distinguished Large Certificate View -->
+    <section id="viewResult" class="panel result-box hidden">
+      <div id="timeoutNotice" class="pill pill-status-locked hidden" style="margin-bottom: 10px; display: inline-block;">انتهى الوقت المحدد (20 دقيقة) وتم تسليم الاختبار تلقائياً</div>
+      <h2 id="resultExamTitle" style="color: var(--navy); font-weight: 800;"></h2>
+      <div class="score-big" id="resultScoreText"></div>
+      <p id="resultFeedbackText" style="font-weight: 700; margin-bottom: 10px;"></p>
+
+      <div id="certificateSection" class="hidden">
+        <div class="wa-note">حلول أسئلة الاختبار متوفر في قناة الاستاذ على الواتساب</div>
+
+        <div class="certificate-frame" id="certificatePrintable">
+          <span class="cert-corner tl"></span>
+          <span class="cert-corner tr"></span>
+          <span class="cert-corner bl"></span>
+          <span class="cert-corner br"></span>
+
+          <div class="cert-top-seal" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+          </div>
+
+          <div class="cert-badge">الصف الأول المتوسط • إعداد وتقديم: أ. بشير حميد</div>
+          <div class="cert-title">شهادة تقدير وتفوق علمي</div>
+          <div class="cert-subtitle">موسوعة الاختبارات الالكترونية - الضمائر</div>
+
+          <p class="cert-intro">تتقدم إدارة الموسوعة بجزيل الشكر والتقدير إلى الطالب المتفوق:</p>
+
+          <div class="cert-student-ribbon">
+            <div class="cert-student" id="certStudentName"></div>
+          </div>
+
+          <div class="cert-score-box" id="certScoreLine"></div>
+
+          <div class="cert-footer-row">
+            <div>إعداد الأستاذ: <strong>أ. بشير حميد</strong></div>
+            <div>المرحلة: <strong>الصف الأول المتوسط</strong></div>
+            <div>التقدير: <strong style="color: var(--emerald-dark);" id="certGradeRank">امتياز وتفوق</strong></div>
+          </div>
+        </div>
+
+        <div class="cert-actions-bar">
+          <button type="button" class="btn btn-gold" id="btnPrintCert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>طباعة / حفظ الشهادة</span>
+          </button>
+
+          <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
+            <span class="wa-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </span>
+            <span>قناة الأستاذ على الواتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
+        <button type="button" class="btn btn-gold" id="btnShowReview">تصحيح الأخطاء</button>
+        <button type="button" class="btn btn-navy" id="btnBackHomeFromResult">العودة إلى الاختبارات</button>
+      </div>
+    </section>
+
+    <!-- Review View (Highlights correct answers in light green AND student's wrong choices in light red) -->
+    <section id="viewReview" class="hidden">
+      <div class="panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <h2 style="color: var(--navy); font-weight: 800;" id="reviewTitle">تصحيح الأخطاء</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;">تظهر الإجابات الصحيحة بتظليل أخضر فاتح، وتظهر إجابتك الخاطئة باللون الأحمر الفاتح.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnBackToResult">العودة للنتيجة</button>
+      </div>
+
+      <div id="reviewQuestionsList"></div>
+
+      <div class="panel" style="text-align: center; margin-top: 20px;">
+        <div class="wa-note">حلول أسئلة الاختبار متوفر في قناة الاستاذ على الواتساب</div>
+        <div style="margin-top: 10px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
+            <span class="wa-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </span>
+            <span>قناة الأستاذ على الواتساب</span>
+          </a>
+          <button type="button" class="btn btn-navy" id="btnBackHomeFromReview">العودة إلى الاختبارات</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "pronouns_encyclopedia_exams_v3";
+
+    /* --- Web Audio API Celebratory Sound Effects --- */
+    let sharedAudioCtx = null;
+
+    function getAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playCorrectChime() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [587.33, 739.99, 880.0, 1174.66];
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 0.38);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.4);
+        });
+      } catch (e) {}
+    }
+
+    function playFullScoreFanfare() {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const fanfare = [
+          { freq: 523.25, time: 0.0, dur: 0.18 },
+          { freq: 659.25, time: 0.12, dur: 0.18 },
+          { freq: 783.99, time: 0.24, dur: 0.18 },
+          { freq: 1046.50, time: 0.38, dur: 0.55 },
+          { freq: 783.99, time: 0.62, dur: 0.18 },
+          { freq: 1046.50, time: 0.80, dur: 0.85 }
+        ];
+
+        fanfare.forEach((step) => {
+          const osc = ctx.createOscillator();
+          const subOsc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = "triangle";
+          subOsc.type = "sine";
+          osc.frequency.setValueAtTime(step.freq, now + step.time);
+          subOsc.frequency.setValueAtTime(step.freq * 1.5, now + step.time);
+
+          gain.gain.setValueAtTime(0.0001, now + step.time);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + step.time + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + step.time + step.dur);
+
+          osc.connect(gain);
+          subOsc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + step.time);
+          subOsc.start(now + step.time);
+          osc.stop(now + step.time + step.dur + 0.04);
+          subOsc.stop(now + step.time + step.dur + 0.04);
+        });
+      } catch (e) {}
+    }
+
+    /* --- Colorful Confetti Engine --- */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    const CONFETTI_COLORS = [
+      "#10b981", "#3b82f6", "#f59e0b", "#ec4899",
+      "#8b5cf6", "#06b6d4", "#f97316", "#22c55e", "#eab308"
+    ];
+
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function spawnConfettiBurst(options = {}) {
+      const {
+        count = 95,
+        durationMs = 2000,
+        originX = window.innerWidth * 0.5,
+        originY = window.innerHeight * 0.45,
+        spreadFullScreen = false
+      } = options;
+
+      const now = performance.now();
+
+      for (let i = 0; i < count; i++) {
+        const startX = spreadFullScreen
+          ? Math.random() * window.innerWidth
+          : originX + (Math.random() - 0.5) * 180;
+        const startY = spreadFullScreen
+          ? -20 - Math.random() * (window.innerHeight * 0.45)
+          : originY + (Math.random() - 0.5) * 60;
+
+        const angle = spreadFullScreen
+          ? Math.PI * 0.5 + (Math.random() - 0.5) * 0.85
+          : -Math.PI * 0.5 + (Math.random() - 0.5) * 2.2;
+        const speed = spreadFullScreen
+          ? 3.2 + Math.random() * 5.8
+          : 4.5 + Math.random() * 7.5;
+
+        confettiParticles.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: spreadFullScreen ? 0.14 + Math.random() * 0.08 : 0.24 + Math.random() * 0.1,
+          drag: 0.985,
+          w: 7 + Math.random() * 7,
+          h: 4 + Math.random() * 6,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.22,
+          shape: Math.random() > 0.35 ? "rect" : "circle",
+          createdAt: now,
+          lifeMs: durationMs
+        });
+      }
+
+      if (!confettiAnimId) {
+        confettiAnimId = requestAnimationFrame(renderConfettiFrame);
+      }
+    }
+
+    function launchCorrectAnswerConfetti(anchorEl) {
+      let originX = window.innerWidth * 0.5;
+      let originY = window.innerHeight * 0.45;
+      if (anchorEl && typeof anchorEl.getBoundingClientRect === "function") {
+        const rect = anchorEl.getBoundingClientRect();
+        originX = rect.left + rect.width * 0.5;
+        originY = rect.top + rect.height * 0.5;
+      }
+      spawnConfettiBurst({
+        count: 90,
+        durationMs: 2000,
+        originX,
+        originY,
+        spreadFullScreen: false
+      });
+    }
+
+    function launchFullScoreConfetti() {
+      spawnConfettiBurst({
+        count: 260,
+        durationMs: 4200,
+        spreadFullScreen: true
+      });
+      setTimeout(() => {
+        spawnConfettiBurst({
+          count: 180,
+          durationMs: 3600,
+          originX: window.innerWidth * 0.2,
+          originY: window.innerHeight * 0.35,
+          spreadFullScreen: false
+        });
+        spawnConfettiBurst({
+          count: 180,
+          durationMs: 3600,
+          originX: window.innerWidth * 0.8,
+          originY: window.innerHeight * 0.35,
+          spreadFullScreen: false
+        });
+      }, 280);
+    }
+
+    function renderConfettiFrame(now) {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles = confettiParticles.filter((p) => {
+        const elapsed = now - p.createdAt;
+        if (elapsed >= p.lifeMs) return false;
+
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+
+        const remainingRatio = Math.max(0, 1 - elapsed / p.lifeMs);
+        const alpha = remainingRatio < 0.25 ? remainingRatio / 0.25 : 1;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = alpha;
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rotation);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === "circle") {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+          confettiCtx.fill();
+        } else {
+          confettiCtx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        }
+
+        confettiCtx.restore();
+        return true;
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(renderConfettiFrame);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* --- 5 Exams Data (100 Questions Total) --- */
+    const EXAMS_DATA = [
+      {
+        id: 1,
+        title: "اختبار الضمائر (1)",
+        section: "الضمائر المتصلة والمنفصلة والمستترة",
+        color: "#1d4ed8",
+        iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path><path d="M8 11h6"></path></svg>`,
+        questions: [
+          {
+            q: "يستتر الضمير وجوباً تقديره (أنا) في:",
+            options: [
+              "الفعل المضارع المبدوء بياء الغائب",
+              "الفعل المضارع المبدوء بهمزة المتكلم",
+              "الفعل المضارع المبدوء بنون",
+              "الفعل المضارع المبدوء بتاء"
+            ],
+            correct: 1
+          },
+          {
+            q: "الضمير المتصل في الفعل «ضَرَبَهُ» يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "حرف جر"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «إيّاها قَصَدْتُ بِالكَلاَمِ»، الضمير (إيّاها) هو:",
+            options: [
+              "ضمير منفصل للمفرد المذكر الغائب",
+              "ضمير منفصل للمفرد المذكر المخاطب",
+              "ضمير منفصل للمفرد المؤنث المخاطب",
+              "ضمير منفصل للمفرد المؤنث الغائب"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «إيّانا حَفِظَ اللَّهُ»، إعراب (إيّانا) هو:",
+            options: [
+              "فاعل مرفوع",
+              "ضمير نصب منفصل مبني في محل نصب مفعول به مقدم",
+              "مبتدأ مرفوع",
+              "مضاف إليه مجرور"
+            ],
+            correct: 1
+          },
+          {
+            q: "أيٌّ من الجمل التالية يحتوي على ضمير نصب منفصل؟",
+            options: [
+              "«أَنْتَ تَكْتُبُ»",
+              "«هُوَ يَقْرَأُ»",
+              "«إيّاكَ نَسْتَعِينُ»",
+              "«نَحْنُ نَعْمَلُ»"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «إيّاكِ أَخْبَرْتُ بِالخَبَرِ»، (إيّاكِ) في محل:",
+            options: [
+              "رفع فاعل",
+              "جر مضاف إليه",
+              "رفع مبتدأ",
+              "نصب مفعول به مقدم"
+            ],
+            correct: 3
+          },
+          {
+            q: "الضمير المتصل في الفعل «كَتَبْتُ» يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "تاء التأنيث لا محل لها من الإعراب"
+            ],
+            correct: 1
+          },
+          {
+            q: "الضمير المتصل في الاسم «كِتَابُهُ جميلٌ» الضمير في الجملة يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "مبتدأ مرفوع"
+            ],
+            correct: 2
+          },
+          {
+            q: "يستتر الضمير وجوباً تقديره (نحنُ) في:",
+            options: [
+              "الفعل المضارع المبدوء بهمزة المتكلم",
+              "الفعل المضارع المبدوء بياء الغائب",
+              "الفعل المضارع المبدوء بتاء",
+              "الفعل المضارع المبدوء بنون"
+            ],
+            correct: 3
+          },
+          {
+            q: "يستتر الضمير وجوباً تقديره (أنتَ) في:",
+            options: [
+              "الفعل المضارع المبدوء بالياء",
+              "فعل الأمر للمفرد المذكر والمضارع المبدوء بتاء الخطاب للمفرد المذكر",
+              "الفعل الماضي المتصل بتاء التأنيث",
+              "الحرف الناسخ"
+            ],
+            correct: 1
+          },
+          {
+            q: "أي الجمل التالية فيها ضمير مستتر؟:",
+            options: [
+              "كَتَبْتُ الدرس صباحًا.",
+              "كتبنا الدرس مساءً.",
+              "فاطمةُ كَتَبتِ الدرسَ.",
+              "الطلابُ يكتبونَ الدرس."
+            ],
+            correct: 2
+          },
+          {
+            q: "في قول الشاعر: «إِذَا أَنْتَ لَمْ تَعْصِ الهَوَى قَادَكَ الهَوَى ... إِلَى بَعْضِ مَا فِيهِ مَهَانَةُ نَفْسِكَ»، إعراب (الكاف) في «قَادَكَ، نفسكَ» هو:",
+            options: [
+              "في (قادَكَ) مضاف إليه، وفي (نَفْسِكَ) مفعول به.",
+              "في (قادَكَ) فاعل، وفي (نَفْسِكَ) مضاف إليه.",
+              "في (قادَكَ) مفعول به، وفي (نَفْسِكَ) مضاف إليه.",
+              "جميع الأجوبة السابقة خاطئة"
+            ],
+            correct: 2
+          },
+          {
+            q: "أيٌّ من الضمائر المتصلة الآتية من ضمائر الرفع؟",
+            options: [
+              "هاء الغيبة",
+              "كاف الخطاب",
+              "نون النسوة",
+              "ياء المتكلم"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «أَقْرَأُ الكِتَابَ»، فاعل الفعل (أقرأ):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "اسم ظاهر (الكتاب)",
+              "ضمير متصل"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «نَسْعَى لِلْمَجْدِ»، فاعل الفعل (نسعى):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هم)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير متصل",
+              "ضمير مستتر وجوباً تقديره (نحنُ)"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «اِحْفَظْ وَاجِبَكَ»، فاعل الفعل (احفظ):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (نحنُ)",
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "جميع الإجابات السابقة خاطئة",
+              "ضمير مستتر وجوباً تقديره (أنا)"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «سَلَّمْتُ عَلَيْهِ»، (الهاء) تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر بحرف الجر",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "مبتدأ مرفوع"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «عَلِيٌّ يَشْرَحُ الدَّرْسَ»، فاعل الفعل (يشرح):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنت)",
+              "ضمير مستتر جوازاً تقديره (هُوَ)",
+              "عليٌ"
+            ],
+            correct: 2
+          },
+          {
+            q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (اقرأْ):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنتَ)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير متصل"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (خَلَقَ):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "الذي",
+              "ضمير مستتر جوازاً تقديره (هُوَ)"
+            ],
+            correct: 3
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "اختبار الضمائر (2)",
+        section: "ياء المخاطبة وياء المتكلم ونون الوقاية",
+        color: "#6d28d9",
+        iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+        questions: [
+          {
+            q: "ياء المخاطبة هي ضمير يدل على:",
+            options: [
+              "المتكلم المفرد",
+              "المخاطب المفرد المذكر",
+              "المخاطبة المفردة المؤنثة",
+              "الغائبة المفردة المؤنثة"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «زَيْنَبُ تَطْبُخُ الطَّعَامَ»، فاعل الفعل (تطبخ):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (هي)",
+              "ضمير مستتر جوازاً تقديره (هِيَ)",
+              "ضمير مستتر وجوباً تقديره (أنتِ)",
+              "زينبُ"
+            ],
+            correct: 1
+          },
+          {
+            q: "إعراب ياء المخاطبة في الفعل المضارع وفعل الأمر هو:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "حرف تأنيث لا محل له من الإعراب",
+              "ضمير متصل مبني في محل رفع فاعل"
+            ],
+            correct: 3
+          },
+          {
+            q: "إعراب ياء المتكلم إذا اتصلت بالفعل التام هي:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "جميع الاختيارات السابقة خاطئة"
+            ],
+            correct: 1
+          },
+          {
+            q: "إعراب ياء المتكلم إذا اتصلت بالاسم هي:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "خبر مرفوع"
+            ],
+            correct: 2
+          },
+          {
+            q: "أما في قوله تعالى: «يَا مَرْيَمُ اقْنُتِي لِرَبِّكِ»، فالياء في «اقْنُتِي» هي:",
+            options: [
+              "ياء المتكلم (في محل نصب مفعول به)",
+              "ياء المخاطبة (في محل رفع فاعل)",
+              "ياء المتكلم (في محل جر مضاف إليه)",
+              "حرف أصلي"
+            ],
+            correct: 1
+          },
+          {
+            q: "هل تتصل ياء المخاطبة بالفعل الماضي؟",
+            options: [
+              "نعم، تتصل بالماضي والمضارع والأمر",
+              "تتصل بالماضي فقط",
+              "لا تتصل",
+              "تتصل بالأسماء فقط"
+            ],
+            correct: 2
+          },
+          {
+            q: "إعراب ياء المتكلم إذا اتصلت بحرف الجر هي:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر بحرف الجر",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "مضاف إليه مجرور"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «اُكْتُبِي الدَّرْسَ يَا هِنْدُ»، الياء في (اكتبي) هي:",
+            options: [
+              "ياء المتكلم (في محل نصب مفعول به)",
+              "ياء المتكلم (في محل جر مضاف إليه)",
+              "حرف علة أصلي",
+              "ياء المخاطبة (في محل رفع فاعل)"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «أَكْرَمَنِي الأُسْتَاذُ»، الياء في (أكرمني) هي:",
+            options: [
+              "ياء المخاطبة (في محل رفع فاعل)",
+              "ياء المتكلم (في محل نصب مفعول به)",
+              "ياء المتكلم (في محل جر مضاف إليه)",
+              "فاعل مرفوع"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «كِتَابِي جَدِيدٌ»، الياء في (كتابي) هي:",
+            options: [
+              "ياء المخاطبة (في محل رفع فاعل)",
+              "ياء المتكلم (في محل نصب مفعول به)",
+              "خبر مرفوع",
+              "ياء المتكلم (في محل جر مضاف إليه)"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «جِئتُمْ إِلَيَّ البَارِحَةَ»، الياء في (إليّ) هي:",
+            options: [
+              "ياء المخاطبة (في محل رفع فاعل)",
+              "ياء المتكلم (في محل جر بحرف الجر)",
+              "ياء المتكلم (في محل نصب مفعول به)",
+              "مبتدأ مرفوع"
+            ],
+            correct: 1
+          },
+          {
+            q: "ما وظيفة (النون) في نحو: «أَكْرَمَنِي» و«يُعْطِينِي» و«لَيْتَنِي»؟",
+            options: [
+              "نون النسوة",
+              "علامة رفع (ثبوت النون)",
+              "نون الوقاية التي تقي الفعل أو الحرف من الكسر وتفصله عن ياء المتكلم",
+              "ضمير نصب متصل"
+            ],
+            correct: 2
+          },
+          {
+            q: "في قوله تعالى: «رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ»، الياء في «أَوْزِعْنِي» هي:",
+            options: [
+              "ياء المخاطبة (في محل رفع فاعل)",
+              "ياء المتكلم (في محل جر مضاف إليه)",
+              "فاعل مرفوع",
+              "ياء المتكلم (في محل نصب مفعول به)"
+            ],
+            correct: 3
+          },
+          {
+            q: "هل تتصل ياء المتكلم بالاسم والفعل والحرف؟",
+            options: [
+              "لا، تتصل بالفعل فقط",
+              "نعم، تتصل بالثلاثة",
+              "تتصل بالاسم فقط",
+              "تتصل بالحرف فقط"
+            ],
+            correct: 1
+          },
+          {
+            q: "«سَاعِدِينِي يَا أُخْتِي فِي عَمَلِي» الياء الأولى في «سَاعِدِينِي» هي:",
+            options: [
+              "ياء المتكلم (مفعول به)",
+              "مضاف إليه",
+              "ياء المخاطبة (فاعل)",
+              "ياء من أصل الفعل"
+            ],
+            correct: 2
+          },
+          {
+            q: "في كلمة «سَاعِدِينِي» في السؤال السابق، الياء الثانية المتصلة بالنون هي:",
+            options: [
+              "ياء المخاطبة (فاعل)",
+              "مضاف إليه",
+              "حرف جر",
+              "ياء المتكلم (مفعول به)"
+            ],
+            correct: 3
+          },
+          {
+            q: "في قولنا: «إِنَّنِي أُحِبُّ العِلْمَ»، الياء في الجملة السابقة هي:",
+            options: [
+              "ياء المخاطبة في محل رفع فاعل",
+              "ياء المتكلم في محل نصب اسم إنّ",
+              "ياء المتكلم في محل جر مضاف إليه",
+              "فاعل مرفوع"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قولنا: «لَعَلَّنِي أَنْجَحُ»، الياء هي:",
+            options: [
+              "ياء المخاطبة في محل رفع فاعل",
+              "ياء المتكلم في محل جر",
+              "خبر مرفوع",
+              "ياء المتكلم في محل نصب اسم لعلّ"
+            ],
+            correct: 3
+          },
+          {
+            q: "الفارق الجوهري بين ياء المتكلم وياء المخاطبة من حيث المحل الإعرابي مع الفعل المضارع هو:",
+            options: [
+              "كلاهما يعربان فاعلاً دائماً",
+              "ياء المتكلم تعرب في محل نصب مفعول به؛ وياء المخاطبة تعرب في محل رفع فاعل",
+              "كلاهما يعربان مفعولاً به دائماً",
+              "جميع الاختيارات السابقة خاطئة"
+            ],
+            correct: 1
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "اختبار الضمائر (3)",
+        section: "ضمير (نا) المتكلمين ومواضعه الإعرابية",
+        color: "#047857",
+        iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+        questions: [
+          {
+            q: "الضمير (نا) المتكلمين إذا إتصل بالفعل يعرب في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل أو نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع فاعل"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قول الشاعر: «أَقُولُ لَهُ وَقَدْ جَاوَزْتُ حَدِّي .. أَخِي وَأَخِي وَإِنْ كَانَ المُعَاتِبُ» فاعل الفعل (أقولُ):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير متصل",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "اسم ظاهر"
+            ],
+            correct: 2
+          },
+          {
+            q: "الضمير (نا) المتصل بالفعل المحتوي على التاء المتحركة (تَ) يُعرب في محل:",
+            options: [
+              "رفع فاعل",
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع مبتدأ"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «حَفِظْنَا القُرْآن»، الضمير (نا) يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل رفع خبر"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «حَفِظَنَا اللَّهُ»، الضمير (نا) يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "فاعل مرفوع"
+            ],
+            correct: 2
+          },
+          {
+            q: "في قوله تعالى: «رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً»، (نا) في «آتِنَا» تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "جميع الاختيارات السابقة خاطئة"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «فَتَحْنَا» تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "نائب فاعل مرفوع"
+            ],
+            correct: 2
+          },
+          {
+            q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «إِنَّا» تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب اسم إنّ",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير منفصل مبني في محل رفع مبتدأ"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «أَكْرَمْنَا الضُّيُوفَ»، (نا) في محل:",
+            options: [
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع مبتدأ",
+              "رفع فاعل"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «يُكْرَمَنَا المُدِيرُ»، (نا) في محل:",
+            options: [
+              "رفع فاعل",
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع نائب فاعل"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «مَدْرَسَتُنَا جَمِيلَةٌ»، (نا) في محل:",
+            options: [
+              "رفع فاعل",
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع مبتدأ"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «لَنَا أَهْدَافٌ عَظِيمَةٌ»، (نا) في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل",
+              "رفع مبتدأ",
+              "جر بحرف الجر"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «كُنَّا صَادِقِينَ»، (نا) تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب خبر كان",
+              "ضمير متصل مبني في محل رفع اسم كان",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قول الشاعر: «وَلَقَدْ مَرَرْنَا عَلَى دِيَارِ أَحِبَّتِنَا .. فَشَكَتْ إِلَيْنَا حَالَهَا وَبَكَتْ» إعراب (نا) في «مَرَرْنَا»:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل رفع نائب فاعل"
+            ],
+            correct: 2
+          },
+          {
+            q: "في البيت السابق في كلمة «أَحِبَّتِنَا»، إعراب (نا):",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "خبر مرفوع"
+            ],
+            correct: 1
+          },
+          {
+            q: "في البيت السابق في كلمة «إِلَيْنَا»، إعراب (نا):",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل لا محل له من الإعراب",
+              "ضمير متصل مبني في محل جر بحرف الجر"
+            ],
+            correct: 3
+          },
+          {
+            q: "في البيت السابق، الأفعال «شكت، بكت»، فاعلها:",
+            options: [
+              "الضمير المتصل (التاء)",
+              "ضمير مستتر وجوباً",
+              "ضمير مستتر جوازًا",
+              "ديار"
+            ],
+            correct: 2
+          },
+          {
+            q: "إذا اتصلت (نا) بالفعل التالي: «كُرِّمْنَا»، فإنها تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل رفع نائب فاعل",
+              "ضمير متصل مبني في محل رفع فاعل"
+            ],
+            correct: 2
+          },
+          {
+            q: "في قولنا: «سَأَلَنَا الطَّالِبُ»، (نا) في محل:",
+            options: [
+              "رفع فاعل",
+              "جر مضاف إليه",
+              "جر بحرف الجر",
+              "نصب مفعول به"
+            ],
+            correct: 3
+          },
+          {
+            q: "في قولنا: «سَأَلْنَا الأُسْتَاذَ»، (نا) في محل:",
+            options: [
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع مبتدأ",
+              "رفع فاعل"
+            ],
+            correct: 3
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "اختبار الضمائر (4)",
+        section: "اتصال الضمائر بالأسماء والأفعال والحروف",
+        color: "#b45309",
+        iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="3" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="21"></line><line x1="3" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="21" y2="12"></line></svg>`,
+        questions: [
+          {
+            q: "الضمير إذا اتصل بالاسم يُعرب دائماً:",
+            options: [
+              "ضميراً متصلاً مبنياً في محل رفع فاعل",
+              "ضميراً متصلاً مبنياً في محل جر مضاف إليه",
+              "ضميراً متصلاً مبنياً في محل نصب مفعول به",
+              "خبراً مرفوعاً"
+            ],
+            correct: 1
+          },
+          {
+            q: "الضمير إذا اتصل بـ «كانَ» وأخواتها من ضمائر الرفع يُعرب:",
+            options: [
+              "ضميراً متصلاً مبنياً في محل نصب خبر كان",
+              "ضميراً متصلاً مبنياً في محل رفع اسم كان (أو إحدى أخواتها)",
+              "ضميراً متصلاً مبنياً في محل نصب مفعول به",
+              "مضافاً إليه مجروراً"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «إِنَّهُمْ صَادِقُونَ»، الضمير (هُمْ) في الجملة السابقة يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "ضمير متصل مبني في محل نصب اسم إنّ",
+              "ضمير رفع منفصل"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «أَصْبَحْتُ نَشِيطاً»، الضمير (التاء) يُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب خبر أصبح",
+              "تاء التأنيث لا محل لها من الإعراب",
+              "ضمير متصل مبني في محل رفع اسم أصبح"
+            ],
+            correct: 3
+          },
+          {
+            q: "في قوله تعالى: «وَاللَّهُ خَلَقَكُمْ وَمَا تَعْمَلُونَ»، إعراب (كُمْ) في «خَلَقَكُمْ»:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "حرف خطاب فقط"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «رَبَّنَا»:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "مبتدأ مرفوع",
+              "ضمير متصل مبني في محل جر مضاف إليه"
+            ],
+            correct: 3
+          },
+          {
+            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «نَسِينَا»:",
+            options: [
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "مفعول مطلق منصوب"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «تُؤَاخِذْنَا»:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل جر مضاف إليه",
+              "نائب فاعل مرفوع",
+              "ضمير متصل مبني في محل نصب مفعول به"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «ذَهَبْتُ إِلَيْهِ»، الضمير (الهاء):",
+            options: [
+              "في محل نصب مفعول به",
+              "في محل جر بحرف الجر",
+              "في محل جر مضاف إليه",
+              "في محل رفع خبر"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ»، الضمير (الهاء) في «إِنَّهُ» في محل:",
+            options: [
+              "رفع",
+              "جر",
+              "نصب",
+              "لا محل له من الإعراب"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «كُرِّمَ الطُّلاّبُ»؛ لو قلنا: «كُرِّمُوا»، فـ (الواو) تُعرب:",
+            options: [
+              "ضمير متصل مبني في محل رفع فاعل",
+              "ضمير متصل مبني في محل رفع نائب فاعل",
+              "ضمير متصل مبني في محل نصب مفعول به",
+              "ضمير متصل مبني في محل جر مضاف إليه"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «لَهُمْ» في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل",
+              "جر مضاف إليه",
+              "جر بحرف الجر"
+            ],
+            correct: 3
+          },
+          {
+            q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «رَبُّهُمْ» في محل:",
+            options: [
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "رفع فاعل",
+              "جر بحرف الجر"
+            ],
+            correct: 1
+          },
+          {
+            q: "في قول الشاعر: «لَيْتَ الشَّبَابَ يَعُودُ يَوْماً فَأُخْبِرَهُ .. بِمَا فَعَلَ المَشِيبُ»؛ لو قلنا: «لَيْتَهُ يَعُودُ»، فالهاء في محل:",
+            options: [
+              "رفع فاعل",
+              "جر مضاف إليه",
+              "نصب اسم ليت",
+              "رفع مبتدأ"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «إنَّهم يَعْمَلُونَ»، الضمير (واو الجماعة) في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل",
+              "رفع خبر (إنّ)",
+              "رفع مبتدأ"
+            ],
+            correct: 1
+          },
+          {
+            q: "في جملة: «لَعَلَّكَ تَنْجَحُ فِي الامْتِحَانِ القَادِمِ»، عدد الضمائر في الجملة السابقة:",
+            options: [
+              "لا يوجد ضمير",
+              "ضمير واحد فقط",
+              "ثلاث ضمائر",
+              "ضميران"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «وَبِهِ نَسْتَعِينُ»، الضمير المتصل في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل",
+              "جر بحرف الجر",
+              "جر مضاف إليه"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «كِتَابُكَ مُفِيدٌ»، (الكاف) في محل:",
+            options: [
+              "نصب مفعول به",
+              "رفع فاعل",
+              "رفع خبر",
+              "جر مضاف إليه"
+            ],
+            correct: 3
+          },
+          {
+            q: "في جملة: «سَاعَدَهُ المُعَلِّم»، (الهاء) في محل:",
+            options: [
+              "رفع فاعل",
+              "جر مضاف إليه",
+              "نصب مفعول به",
+              "رفع مبتدأ"
+            ],
+            correct: 2
+          },
+          {
+            q: "في جملة: «مِنْكَ نَتَعَلَّمُ»، (الكاف) متصلة بـ:",
+            options: [
+              "لا يوجد ضمير متصل",
+              "حرف جر وهو في محل جر بحرف الجر",
+              "اسم وهو في محل جر مضاف إليه",
+              "حرف مشبه بالفعل"
+            ],
+            correct: 1
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "اختبار الضمائر (5)",
+        section: "الضمائر المستترة وجوباً وجوازاً وتطبيقات شاملة",
+        color: "#be185d",
+        iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+        questions: [
+          {
+            q: "1. في جملة: «مُحَمَّدٌ يَكْتُبُ الدَّرْسَ»، الضمير المستتر ؛ هل يصح وضع اسم ظاهر مكانه؟",
+            options: [
+              "لا يمكن، يمتنع مطلقاً",
+              "نعم، لأنه مستتر جوازًا.",
+              "نعم، ويُعرب الاسم الظاهر مفعولاً به",
+              "جميع الاختيارات السابقة خاطئة"
+            ],
+            correct: 1
+          },
+          {
+            q: "2. في جملة: «أَكْتُبُ الدَّرْسَ»، الفاعل ضمير مستتر ؛ هل يصح وضع اسم ظاهر مكانه؟",
+            options: [
+              "نعم، يصح دائماً",
+              "لا، يمتنع وضع الاسم الظاهر مكانه لأنه مستتر وجوبًا",
+              "يصح إذا كان منصوباً",
+              "جميع الاختيارات السابقة صحيحة"
+            ],
+            correct: 1
+          },
+          {
+            q: "3. في جملة: «الشَّمْسُ تُشْرِقُ صَبَاحاً»، تقدير الضمير المستتر في (تُشرق):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (هي)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر جوازاً تقديره (هِيَ)",
+              "ضمير مستتر وجوباً تقديره (أنتَ)"
+            ],
+            correct: 2
+          },
+          {
+            q: "4. في جملة: «نُحِبُّ العِلْمَ»، تقدير الضمير المستتر في الجملة السابقة هو:",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هم)",
+              "ضمير مستتر وجوباً تقديره (نحنُ)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر وجوباً تقديره (أنت)"
+            ],
+            correct: 1
+          },
+          {
+            q: "5. إعراب الضمير المستتر أينما ورد هو:",
+            options: [
+              "ضمير مستتر مبني في محل نصب",
+              "ضمير مستتر مبني في محل جر",
+              "جميع الإجابات السابقة صحيحة.",
+              "ضمير مستتر مبني في محل رفع"
+            ],
+            correct: 3
+          },
+          {
+            q: "6. في جملة: «اُدْرُسْ بِنَشَاطٍ»، الفاعل ضمير مستتر وجوباً تقديره (أنتَ)؛ هل يحلّ محله اسم ظاهر فاعل؟",
+            options: [
+              "نعم، يحلّ محله اسم ظاهر",
+              "لا، لأنه مستتر وجوباً ولا يصح إحلال الاسم الظاهر مكانه",
+              "يحلّ محله ضمير نصب منفصل",
+              "جميع الاختيارات السابقة صحيحة"
+            ],
+            correct: 1
+          },
+          {
+            q: "7. في جملة: «نَفْرَحُ بِالنَّجَاحِ»، الفاعل ضمير مستتر؛ هل يحلّ محله اسم ظاهر ؟",
+            options: [
+              "نعم، يحلّ محله اسم ظاهر",
+              "يحلّ محله حرف جر",
+              "لا، لأن الاستتار هنا واجب فلا يحلّ محله اسم ظاهر",
+              "جميع الاختيارات السابقة صحيحة"
+            ],
+            correct: 2
+          },
+          {
+            q: "8. في قوله تعالى: «وَقَالَ الَّذِينَ كَفَرُوا لَا تَسْمَعُوا لِهَذَا الْقُرْآنِ»؛ في الفعل: «قَالَ »، الفاعل:",
+            options: [
+              "ضمير مستتر جوازاً",
+              "اسم ظاهر",
+              "ضمير مستتر وجوباً",
+              "ضمير متصل"
+            ],
+            correct: 1
+          },
+          {
+            q: "9. في قول الشاعر: «تَقُولُ هِنْد وَقَدْ أَبْدَتْ مَحَاسِنَهَا--- هَلْ فِي الفُؤَادِ سِوَى حُبِّي لَهُ أَثَرُ؟ » فاعل (تقول):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هي)",
+              "ضمير مستتر وجوباً",
+              "اسم ظاهر",
+              "ضمير متصل"
+            ],
+            correct: 2
+          },
+          {
+            q: "10. إذا حذفنا الاسم الظاهر (هند) من قولنا: «تَقُولُ هِنْدٌ» فقلنا: «تَقُولُ» ، فإن الفاعل يصبح:",
+            options: [
+              "ضمير مستتر وجوباً تقديره (هي)",
+              "ضميراً مستتراً جوازاً تقديره (هِيَ)",
+              "ضميراً متصلاً",
+              "مفعولاً به"
+            ],
+            correct: 1
+          },
+          {
+            q: "11. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (إنّا) في محل:",
+            options: [
+              "رفع مبتدأ",
+              "نصب مفعول به",
+              "رفع فاعل",
+              "نصب اسم إنّ"
+            ],
+            correct: 3
+          },
+          {
+            q: "12. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (الهاء) في «أَنْزَلْنَاهُ» في محل:",
+            options: [
+              "رفع فاعل",
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "جر بحرف الجر"
+            ],
+            correct: 1
+          },
+          {
+            q: "13. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (نَا) في «أَنْزَلْنَاهُ» في محل:",
+            options: [
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "نصب اسم إنّ",
+              "رفع فاعل"
+            ],
+            correct: 3
+          },
+          {
+            q: "14. في قول الشاعر: «وَمَا أَنَا بِالَّذِي يَخْشَى المَنَايَا .. إِذَا نَزَلَ القَضَاءُ وَلَا يَخَافُ» فاعل (يخشى):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر جوازاً تقديره (هُوَ)",
+              "ضمير مستتر وجوباً تقديره (أنت)",
+              "المنايا"
+            ],
+            correct: 1
+          },
+          {
+            q: "15. في قول الشاعر: «لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ ... عَارٌ عَلَيْكَ إِذَا فَعَلْتَ عَظِيمُ» فاعل (تنهَ):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنتَ)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير الهاء المتصل الفعل."
+            ],
+            correct: 1
+          },
+          {
+            q: "16. في جملة: «اِسْمَعْ نَصِيحَةَ وَالِدَيْكَ»، فاعل (اسمع):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر وجوباً تقديره (أنتَ)",
+              "الضمير الكاف في كلمة (والديك)"
+            ],
+            correct: 2
+          },
+          {
+            q: "17. في جملة: «نَتَعَاوَنُ عَلَى الخَيْرِ»، فاعل (نتعاون):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هم)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "واو الجماعة المتصلة بالفعل",
+              "ضمير مستتر وجوباً تقديره (نحنُ)"
+            ],
+            correct: 3
+          },
+          {
+            q: "18. في جملة: «أَشْكُرُ اللَّهَ عَلَى نِعَمِهِ»، فاعل (أشكر):",
+            options: [
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (نحن)",
+              "ضمير مستتر وجوبًا تقديره (أنتَ)"
+            ],
+            correct: 0
+          },
+          {
+            q: "19. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، الياء في «زِدْنِي» في محل:",
+            options: [
+              "رفع فاعل",
+              "نصب مفعول به",
+              "جر مضاف إليه",
+              "جر بحرف الجر"
+            ],
+            correct: 1
+          },
+          {
+            q: "20. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، فاعل (قُلْ):",
+            options: [
+              "ضمير مستتر جوازاً تقديره (هو)",
+              "ضمير مستتر وجوباً تقديره (أنا)",
+              "ضمير مستتر وجوباً تقديره (أنتَ)",
+              "كلمة (رب)"
+            ],
+            correct: 2
+          }
+        ]
+      }
+    ];
+
+    const ARABIC_LETTERS = ["أ", "ب", "ج", "د"];
+    const ARABIC_DIGITS = ["١", "٢", "٣", "٤", "٥"];
+    const EXAM_DURATION_SEC = 20 * 60;
+
+    let progressState = loadProgress();
+    let pendingExamId = null;
+    let activeSession = null;
+    let lastAttemptResult = null;
+    let timerInterval = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            studentName: parsed.studentName || "",
+            results: parsed.results || {}
+          };
+        }
+      } catch (e) {}
+      return { studentName: "", results: {} };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {}
+    }
+
+    function isExamUnlocked(examId) {
+      if (examId === 1) return true;
+      const prev = progressState.results[examId - 1];
+      return Boolean(prev && prev.score > 15);
+    }
+
+    function getCumulativeScore() {
+      return Object.values(progressState.results).reduce((sum, item) => sum + (Number(item.score) || 0), 0);
+    }
+
+    function syncHeroSummary() {
+      const nameEl = document.getElementById("heroStudentName");
+      const scoreEl = document.getElementById("heroCumulativeScore");
+      nameEl.textContent = progressState.studentName ? progressState.studentName : "لم يُسجّل بعد";
+      scoreEl.textContent = `${getCumulativeScore()} / 100`;
+    }
+
+    function showView(viewId) {
+      ["viewHome", "viewNameGate", "viewExam", "viewResult", "viewReview"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderExamsHome() {
+      syncHeroSummary();
+      const grid = document.getElementById("examsGrid");
+      grid.innerHTML = "";
+
+      EXAMS_DATA.forEach((exam, idx) => {
+        const unlocked = isExamUnlocked(exam.id);
+        const saved = progressState.results[exam.id];
+        const card = document.createElement("article");
+        card.className = `exam-card ${unlocked ? "" : "locked"}`;
+
+        const statusBadge = unlocked
+          ? `<span class="pill pill-status-open">${saved ? `مكتمل (${saved.score}/20)` : "متاح"}</span>`
+          : `<span class="pill pill-status-locked">مقفل (يتطلب فوق 15)</span>`;
+
+        const noteText = saved
+          ? `آخر درجة: ${saved.score} / 20 • الطالب: ${saved.studentName || progressState.studentName || ""}`
+          : exam.id === 1
+          ? "ابدأ الاختبار الأول لتحقيق أكثر من 15 درجة وفتح الاختبار التالي."
+          : "يُفتح بعد إكمال الاختبار السابق والحصول على درجة أعلى من 15.";
+
+        card.innerHTML = `
+          <div class="card-top-badges">
+            ${statusBadge}
+            <span class="pill pill-teacher">الصف الأول المتوسط</span>
+          </div>
+          <div class="medal-wrap">
+            <div class="medal-circle" style="background: ${exam.color};">${exam.iconSvg}</div>
+            <div class="medal-ribbon" style="background: ${exam.color};">${ARABIC_DIGITS[idx]}</div>
+          </div>
+          <h3 class="exam-title">${exam.title}</h3>
+          <div class="exam-teacher-line">الصف الأول المتوسط - أ. بشير حميد</div>
+          <div class="meta-chips">
+            <span class="chip">20 دقيقة</span>
+            <span class="chip">20 سؤالاً</span>
+            <span class="chip">20 درجة</span>
+          </div>
+          <div class="score-note">${noteText}</div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-navy" ${unlocked ? "" : "disabled"} data-start-exam="${exam.id}">
+              ${unlocked ? "بدء الاختبار" : "مقفل"}
+            </button>
+            <button type="button" class="btn btn-outline" ${saved ? "" : "disabled"} data-review-saved="${exam.id}">
+              تصحيح الأخطاء
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-start-exam]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-start-exam"));
+          openNameGate(id);
+        });
+      });
+
+      grid.querySelectorAll("[data-review-saved]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-review-saved"));
+          const saved = progressState.results[id];
+          if (saved && saved.reviewItems) {
+            lastAttemptResult = saved;
+            renderReview(saved);
+            showView("viewReview");
+          }
+        });
+      });
+    }
+
+    function openNameGate(examId = null) {
+      pendingExamId = examId;
+      const exam = examId ? EXAMS_DATA.find((e) => e.id === examId) : null;
+      document.getElementById("gateExamTitle").textContent = exam
+        ? `تسجيل الاسم الثلاثي — ${exam.title}`
+        : "إدخال / تعديل الاسم الثلاثي للطالب";
+      document.getElementById("studentFullName").value = progressState.studentName || "";
+      document.getElementById("nameErrorMsg").textContent = "";
+      showView("viewNameGate");
+      setTimeout(() => document.getElementById("studentFullName").focus(), 100);
+    }
+
+    function isTripleName(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      return parts.length >= 3;
+    }
+
+    function startExamSession(examId, studentName) {
+      const exam = EXAMS_DATA.find((e) => e.id === examId);
+      if (!exam) return;
+
+      const cleanName = studentName.trim();
+      progressState.studentName = cleanName;
+      saveProgress();
+
+      const preparedQuestions = exam.questions.map((item, qIndex) => {
+        const indexedOpts = item.options.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === item.correct
+        }));
+
+        for (let i = indexedOpts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = indexedOpts[i];
+          indexedOpts[i] = indexedOpts[j];
+          indexedOpts[j] = temp;
+        }
+
+        const correctShuffledIndex = indexedOpts.findIndex((o) => o.isCorrect);
+
+        return {
+          number: qIndex + 1,
+          section: exam.section,
+          text: item.q,
+          options: indexedOpts.map((o) => o.text),
+          correctIndex: correctShuffledIndex
+        };
+      });
+
+      activeSession = {
+        examId: exam.id,
+        examTitle: exam.title,
+        section: exam.section,
+        studentName: cleanName,
+        questions: preparedQuestions,
+        answers: Array(preparedQuestions.length).fill(null),
+        currentIndex: 0,
+        remainingSec: EXAM_DURATION_SEC
+      };
+
+      document.getElementById("activeExamHeading").textContent = `${exam.title} • الصف الأول المتوسط - أ. بشير حميد`;
+      document.getElementById("activeStudentSub").textContent = `الطالب: ${activeSession.studentName}`;
+
+      startTimer();
+      renderCurrentQuestion();
+      showView("viewExam");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (!activeSession) {
+          clearInterval(timerInterval);
+          return;
+        }
+        activeSession.remainingSec -= 1;
+        updateTimerUI();
+        if (activeSession.remainingSec <= 0) {
+          clearInterval(timerInterval);
+          submitActiveExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const sec = Math.max(0, activeSession ? activeSession.remainingSec : 0);
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const badge = document.getElementById("timerDisplay");
+      badge.textContent = `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      badge.classList.toggle("danger", sec <= 120);
+    }
+
+    function formatQuestionText(raw) {
+      return raw.replace(/«([^»]+)»/g, '<span class="quran-ayah">«$1»</span>');
+    }
+
+    function renderCurrentQuestion() {
+      if (!activeSession) return;
+      const idx = activeSession.currentIndex;
+      const total = activeSession.questions.length;
+      const qObj = activeSession.questions[idx];
+      const selected = activeSession.answers[idx];
+      const isLocked = selected !== null;
+
+      document.getElementById("qProgressChip").textContent = `السؤال ${idx + 1} من ${total}`;
+
+      const container = document.getElementById("singleQuestionContainer");
+      container.innerHTML = "";
+
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const optionsHtml = qObj.options
+        .map((optText, optIdx) => {
+          const isSel = selected === optIdx;
+          const lockedClass = isLocked
+            ? isSel
+              ? "selected disabled-opt"
+              : "locked-unselected disabled-opt"
+            : "";
+
+          return `
+            <button type="button" class="opt-card ${lockedClass}" data-opt-idx="${optIdx}" ${isLocked ? "disabled" : ""}>
+              <span class="opt-letter">${ARABIC_LETTERS[optIdx]}</span>
+              <span class="opt-label-text">${optText}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const lockNoticeHtml = isLocked
+        ? `<div class="lock-hint">✓ تم تثبيت اختيارك لهذا السؤال ولا يمكن تغييره.</div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="q-header-row">
+          <span class="q-section-tag">${qObj.section}</span>
+          <span class="q-num-pill">سؤال #${qObj.number}</span>
+        </div>
+        <div class="q-text">${formatQuestionText(qObj.text)}</div>
+        <div class="options-grid">${optionsHtml}</div>
+        ${lockNoticeHtml}
+      `;
+
+      if (!isLocked) {
+        card.querySelectorAll("[data-opt-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            // Lock selection immediately once chosen
+            if (activeSession.answers[idx] !== null) return;
+            const chosen = Number(btn.getAttribute("data-opt-idx"));
+            activeSession.answers[idx] = chosen;
+
+            if (chosen === qObj.correctIndex) {
+              playCorrectChime();
+              launchCorrectAnswerConfetti(btn);
+            }
+
+            renderCurrentQuestion();
+          });
+        });
+      }
+
+      container.appendChild(card);
+
+      document.getElementById("btnPrevQ").disabled = idx === 0;
+      const isLast = idx === total - 1;
+      document.getElementById("btnNextQ").classList.toggle("hidden", isLast);
+      document.getElementById("btnFinishExam").classList.toggle("hidden", !isLast);
+    }
+
+    function submitActiveExam(timedOut = false) {
+      if (!activeSession) return;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+
+      let score = 0;
+      const reviewItems = activeSession.questions.map((qObj, idx) => {
+        const studentAnswer = activeSession.answers[idx];
+        const isCorrect = studentAnswer !== null && studentAnswer === qObj.correctIndex;
+        if (isCorrect) score += 1;
+
+        return {
+          number: qObj.number,
+          section: qObj.section,
+          text: qObj.text,
+          options: qObj.options,
+          correctIndex: qObj.correctIndex,
+          studentAnswer,
+          isCorrect
+        };
+      });
+
+      const resultObj = {
+        examId: activeSession.examId,
+        examTitle: activeSession.examTitle,
+        studentName: activeSession.studentName,
+        score,
+        timedOut,
+        reviewItems
+      };
+
+      lastAttemptResult = resultObj;
+      progressState.results[activeSession.examId] = resultObj;
+      saveProgress();
+      activeSession = null;
+
+      renderResultView(resultObj);
+      showView("viewResult");
+
+      if (score === 20) {
+        playFullScoreFanfare();
+        launchFullScoreConfetti();
+      }
+    }
+
+    function renderResultView(res) {
+      document.getElementById("timeoutNotice").classList.toggle("hidden", !res.timedOut);
+      document.getElementById("resultExamTitle").textContent = `${res.examTitle} — ${res.studentName}`;
+      document.getElementById("resultScoreText").textContent = `الدرجة: ${res.score} / 20`;
+
+      const fb = document.getElementById("resultFeedbackText");
+      if (res.score >= 18) {
+        fb.style.color = "var(--emerald)";
+        fb.textContent = "مبارك! حصلت على درجة التميز (18 فما فوق) وتم فتح الاختبار التالي إن وُجد.";
+      } else if (res.score > 15) {
+        fb.style.color = "var(--emerald)";
+        fb.textContent = "أحسنت! درجتك أعلى من 15 وقد تم فتح الاختبار التالي بنجاح.";
+      } else {
+        fb.style.color = "var(--red-text)";
+        fb.textContent = "تحتاج إلى درجة أعلى من 15 لفتح الاختبار التالي؛ راجع إجاباتك وحاول مرة أخرى.";
+      }
+
+      const certSec = document.getElementById("certificateSection");
+      if (res.score >= 18) {
+        certSec.classList.remove("hidden");
+        document.getElementById("certStudentName").textContent = res.studentName;
+        document.getElementById("certScoreLine").innerHTML = `لحصوله على درجة (<span style="color: var(--emerald-dark); font-size: 1.38rem;">${res.score} من 20</span>) في <strong>${res.examTitle}</strong><br>وتفوّقه الملحوظ في قواعد الضمائر باللغة العربية.`;
+        document.getElementById("certGradeRank").textContent = res.score === 20 ? "امتياز (الدرجة الكاملة)" : "امتياز وتفوق";
+      } else {
+        certSec.classList.add("hidden");
+      }
+    }
+
+    function renderReview(res) {
+      document.getElementById("reviewTitle").textContent = `تصحيح الأخطاء — ${res.examTitle} (${res.studentName})`;
+      const list = document.getElementById("reviewQuestionsList");
+      list.innerHTML = "";
+
+      res.reviewItems.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        // Resolve correctIndex safely even for legacy saved entries
+        const correctIdx = typeof item.correctIndex === "number" ? item.correctIndex : -1;
+
+        const optsHtml = item.options
+          .map((optText, optIdx) => {
+            let extraClass = "";
+            let badgeHtml = "";
+
+            const isRightOption = optIdx === correctIdx;
+            const isStudentChoice = item.studentAnswer === optIdx;
+
+            if (isRightOption) {
+              extraClass = "review-correct";
+              badgeHtml = isStudentChoice
+                ? `<span class="review-status-tag tag-ok">إجابتك صحيحة</span>`
+                : `<span class="review-status-tag tag-ok">الإجابة الصحيحة</span>`;
+            } else if (isStudentChoice) {
+              extraClass = "review-wrong";
+              badgeHtml = `<span class="review-status-tag tag-bad">إجابتك خاطئة</span>`;
+            }
+
+            return `
+              <div class="opt-card disabled-opt ${extraClass}" style="cursor: default;">
+                <span class="opt-letter">${ARABIC_LETTERS[optIdx]}</span>
+                <span class="opt-label-text">${optText}</span>
+                ${badgeHtml}
+              </div>
+            `;
+          })
+          .join("");
+
+        const unansweredNote =
+          item.studentAnswer === null
+            ? `<div style="margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: var(--red-text);">لم تقم باختيار إجابة لهذا السؤال.</div>`
+            : "";
+
+        card.innerHTML = `
+          <div class="q-header-row">
+            <span class="q-section-tag">${item.section}</span>
+            <span class="q-num-pill">سؤال #${item.number}</span>
+          </div>
+          <div class="q-text">${formatQuestionText(item.text)}</div>
+          <div class="options-grid">${optsHtml}</div>
+          ${unansweredNote}
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("btnHome").addEventListener("click", () => {
+      if (timerInterval) clearInterval(timerInterval);
+      activeSession = null;
+      renderExamsHome();
+      showView("viewHome");
+    });
+
+    document.getElementById("btnOpenNameModal").addEventListener("click", () => {
+      openNameGate(null);
+    });
+
+    document.getElementById("btnCancelGate").addEventListener("click", () => {
+      renderExamsHome();
+      showView("viewHome");
+    });
+
+    document.getElementById("btnConfirmStart").addEventListener("click", () => {
+      const val = document.getElementById("studentFullName").value;
+      const errEl = document.getElementById("nameErrorMsg");
+      if (!isTripleName(val)) {
+        errEl.textContent = "يرجى كتابة الاسم الثلاثي كاملاً (ثلاث كلمات على الأقل).";
+        return;
+      }
+      errEl.textContent = "";
+      const cleanName = val.trim();
+      progressState.studentName = cleanName;
+      saveProgress();
+
+      if (pendingExamId !== null) {
+        startExamSession(pendingExamId, cleanName);
+      } else {
+        renderExamsHome();
+        showView("viewHome");
+      }
+    });
+
+    document.getElementById("btnPrevQ").addEventListener("click", () => {
+      if (!activeSession) return;
+      if (activeSession.currentIndex > 0) {
+        activeSession.currentIndex -= 1;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btnNextQ").addEventListener("click", () => {
+      if (!activeSession) return;
+      if (activeSession.currentIndex < activeSession.questions.length - 1) {
+        activeSession.currentIndex += 1;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btnFinishExam").addEventListener("click", () => {
+      submitActiveExam(false);
+    });
+
+    document.getElementById("btnPrintCert").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btnShowReview").addEventListener("click", () => {
+      if (lastAttemptResult) {
+        renderReview(lastAttemptResult);
+        showView("viewReview");
+      }
+    });
+
+    document.getElementById("btnBackToResult").addEventListener("click", () => {
+      if (lastAttemptResult) {
+        renderResultView(lastAttemptResult);
+        showView("viewResult");
+      }
+    });
+
+    document.getElementById("btnBackHomeFromResult").addEventListener("click", () => {
+      renderExamsHome();
+      showView("viewHome");
+    });
+
+    document.getElementById("btnBackHomeFromReview").addEventListener("click", () => {
+      renderExamsHome();
+      showView("viewHome");
+    });
+
+    renderExamsHome();
+  </script>
+</body>
+</html>
