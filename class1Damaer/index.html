@@ -25,6 +25,10 @@
       --wa-hover: linear-gradient(135deg, #bbf7d0 0%, #86efac 55%, #4ade80 100%);
       --wa-border: #22c55e;
       --wa-text: #064e3b;
+      --tg-bg: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 55%, #7dd3fc 100%);
+      --tg-hover: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 55%, #38bdf8 100%);
+      --tg-border: #0ea5e9;
+      --tg-text: #0c4a6e;
       --bg: #f3f6fb;
       --card: #ffffff;
       --border: #d8e1ee;
@@ -49,7 +53,6 @@
       line-height: 1.75;
     }
 
-    /* Full-screen confetti overlay canvas */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -65,25 +68,24 @@
       padding: 24px 16px 64px;
     }
 
-    /* Radiant Luminous Top Header */
+    /* Radiant Blue & Red Top Header with Glowing Curved Underline */
     .top-header {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 14% 20%, rgba(56, 189, 248, 0.36) 0%, transparent 42%),
-        radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 52% 92%, rgba(251, 191, 36, 0.26) 0%, transparent 48%),
-        linear-gradient(125deg, #0b1d3a 0%, #133b6b 42%, #0e5a6f 76%, #143659 100%);
+        radial-gradient(circle at 15% 22%, rgba(56, 189, 248, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(239, 68, 68, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 50% 95%, rgba(244, 63, 94, 0.22) 0%, transparent 48%),
+        linear-gradient(125deg, #0b1d4a 0%, #1d4ed8 42%, #7f1d1d 78%, #b91c1c 100%);
       color: #fff;
       border-radius: 24px;
-      padding: 26px 28px;
+      padding: 26px 28px 34px;
       margin-bottom: 22px;
       box-shadow:
-        0 18px 38px rgba(12, 31, 56, 0.22),
-        0 0 28px rgba(56, 189, 248, 0.16),
+        0 18px 38px rgba(12, 31, 56, 0.24),
+        0 0 28px rgba(59, 130, 246, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(186, 230, 253, 0.35);
-      border-bottom: 4px solid #f5b942;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -95,7 +97,22 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.13) 48%, transparent 75%);
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.14) 48%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .top-header::after {
+      content: "";
+      position: absolute;
+      left: -6%;
+      right: -6%;
+      bottom: -24px;
+      height: 36px;
+      border-radius: 50% 50% 0 0;
+      border-top: 4px solid #fde047;
+      box-shadow:
+        0 -4px 16px rgba(253, 224, 71, 0.7),
+        0 -2px 26px rgba(56, 189, 248, 0.45);
       pointer-events: none;
     }
 
@@ -109,7 +126,7 @@
       font-weight: 800;
       letter-spacing: -0.3px;
       color: #ffffff;
-      text-shadow: 0 2px 14px rgba(125, 211, 252, 0.35);
+      text-shadow: 0 2px 14px rgba(186, 230, 253, 0.38);
     }
 
     .brand-sub {
@@ -118,7 +135,7 @@
       font-size: 1.02rem;
       font-weight: 700;
       margin-top: 4px;
-      text-shadow: 0 1px 8px rgba(251, 191, 36, 0.25);
+      text-shadow: 0 1px 8px rgba(251, 191, 36, 0.3);
     }
 
     .header-actions {
@@ -128,7 +145,6 @@
       align-items: center;
     }
 
-    /* Buttons */
     .btn {
       font-family: var(--font-ui);
       font-weight: 700;
@@ -155,15 +171,8 @@
       cursor: not-allowed;
     }
 
-    .btn-navy {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .btn-emerald {
-      background: var(--emerald);
-      color: #fff;
-    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
 
     .btn-gold {
       background: linear-gradient(135deg, #f5b942 0%, #d99b26 100%);
@@ -198,13 +207,38 @@
       flex-shrink: 0;
     }
 
+    .btn-telegram {
+      background: var(--tg-bg);
+      color: var(--tg-text);
+      border: 1.5px solid var(--tg-border);
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-telegram:hover:not(:disabled) {
+      background: var(--tg-hover);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .tg-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.65);
+      flex-shrink: 0;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--navy);
       border: 1.5px solid var(--border);
     }
 
-    /* Hero Summary Banner */
     .hero-banner {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -219,9 +253,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero-banner {
-        grid-template-columns: 1fr;
-      }
+      .hero-banner { grid-template-columns: 1fr; }
     }
 
     .student-summary-box {
@@ -307,22 +339,10 @@
       line-height: 1.8;
     }
 
-    .hero-desc strong {
-      color: var(--navy);
-      font-weight: 800;
-    }
+    .hero-desc strong { color: var(--navy); font-weight: 800; }
+    .hero-desc .hl-emerald { color: var(--emerald); font-weight: 800; }
+    .hero-desc .hl-gold { color: #c2820a; font-weight: 800; }
 
-    .hero-desc .hl-emerald {
-      color: var(--emerald);
-      font-weight: 800;
-    }
-
-    .hero-desc .hl-gold {
-      color: #c2820a;
-      font-weight: 800;
-    }
-
-    /* Exams Grid */
     .exams-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -470,12 +490,9 @@
     }
 
     @media (max-width: 720px) {
-      .card-actions {
-        grid-template-columns: 1fr;
-      }
+      .card-actions { grid-template-columns: 1fr; }
     }
 
-    /* Name Gate Panel */
     .panel {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -517,7 +534,6 @@
       margin-bottom: 10px;
     }
 
-    /* Active Exam Top Bar */
     .exam-topbar {
       display: flex;
       flex-wrap: wrap;
@@ -555,7 +571,6 @@
       50% { opacity: 0.72; }
     }
 
-    /* Question Card & 2-Column Options */
     .q-card {
       background: var(--card);
       border: 1.5px solid #cbd7e8;
@@ -617,9 +632,7 @@
     }
 
     @media (max-width: 720px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
+      .options-grid { grid-template-columns: 1fr; }
     }
 
     .opt-card {
@@ -690,17 +703,9 @@
     }
 
     .opt-card.selected .opt-letter,
-    .opt-card.review-correct .opt-letter {
-      background: var(--emerald);
-    }
-
-    .opt-card.review-wrong .opt-letter {
-      background: var(--red-border);
-    }
-
-    .opt-label-text {
-      flex: 1;
-    }
+    .opt-card.review-correct .opt-letter { background: var(--emerald); }
+    .opt-card.review-wrong .opt-letter { background: var(--red-border); }
+    .opt-label-text { flex: 1; }
 
     .review-status-tag {
       font-family: var(--font-ui);
@@ -711,15 +716,8 @@
       flex-shrink: 0;
     }
 
-    .tag-ok {
-      background: #c8f2dc;
-      color: #085c32;
-    }
-
-    .tag-bad {
-      background: #fad2d2;
-      color: var(--red-text);
-    }
+    .tag-ok { background: #c8f2dc; color: #085c32; }
+    .tag-bad { background: #fad2d2; color: var(--red-text); }
 
     .lock-hint {
       margin-top: 12px;
@@ -741,10 +739,7 @@
       margin-top: 18px;
     }
 
-    /* Result & Distinguished Large Certificate */
-    .result-box {
-      text-align: center;
-    }
+    .result-box { text-align: center; }
 
     .score-big {
       font-size: 2.4rem;
@@ -786,9 +781,7 @@
     }
 
     @media (max-width: 640px) {
-      .certificate-frame {
-        padding: 32px 18px;
-      }
+      .certificate-frame { padding: 32px 18px; }
     }
 
     .cert-corner {
@@ -906,12 +899,8 @@
     }
 
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #certificatePrintable, #certificatePrintable * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #certificatePrintable, #certificatePrintable * { visibility: visible; }
       #certificatePrintable {
         position: fixed;
         inset: 16px;
@@ -920,9 +909,7 @@
       }
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -936,6 +923,12 @@
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-outline" id="btnHome">الرئيسية</button>
+        <a class="btn btn-telegram" href="https://t.me/sm_3rd" target="_blank" rel="noopener noreferrer">
+          <span class="tg-icon-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </span>
+          <span>قناة التلكرام</span>
+        </a>
         <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
           <span class="wa-icon-badge" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
@@ -945,7 +938,6 @@
       </div>
     </header>
 
-    <!-- Main Exams View -->
     <section id="viewHome">
       <div class="hero-banner">
         <div class="student-summary-box">
@@ -974,7 +966,6 @@
       <div class="exams-grid" id="examsGrid"></div>
     </section>
 
-    <!-- Student Triple Name Gate View -->
     <section id="viewNameGate" class="panel name-gate-box hidden">
       <h2 id="gateExamTitle" style="color: var(--navy); font-weight: 800;"></h2>
       <p style="color: var(--muted); margin-top: 6px;">الصف الأول المتوسط - أ. بشير حميد • مدة الاختبار 20 دقيقة (20 درجة)</p>
@@ -987,7 +978,6 @@
       </div>
     </section>
 
-    <!-- Active Exam View -->
     <section id="viewExam" class="hidden">
       <div class="exam-topbar">
         <div>
@@ -1011,7 +1001,6 @@
       </div>
     </section>
 
-    <!-- Result & Distinguished Large Certificate View -->
     <section id="viewResult" class="panel result-box hidden">
       <div id="timeoutNotice" class="pill pill-status-locked hidden" style="margin-bottom: 10px; display: inline-block;">انتهى الوقت المحدد (20 دقيقة) وتم تسليم الاختبار تلقائياً</div>
       <h2 id="resultExamTitle" style="color: var(--navy); font-weight: 800;"></h2>
@@ -1059,6 +1048,13 @@
             <span>طباعة / حفظ الشهادة</span>
           </button>
 
+          <a class="btn btn-telegram" href="https://t.me/sm_3rd" target="_blank" rel="noopener noreferrer">
+            <span class="tg-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </span>
+            <span>قناة التلكرام</span>
+          </a>
+
           <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
             <span class="wa-icon-badge" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
@@ -1074,7 +1070,6 @@
       </div>
     </section>
 
-    <!-- Review View (Highlights correct answers in light green AND student's wrong choices in light red) -->
     <section id="viewReview" class="hidden">
       <div class="panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
         <div>
@@ -1089,6 +1084,12 @@
       <div class="panel" style="text-align: center; margin-top: 20px;">
         <div class="wa-note">حلول أسئلة الاختبار متوفر في قناة الاستاذ على الواتساب</div>
         <div style="margin-top: 10px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a class="btn btn-telegram" href="https://t.me/sm_3rd" target="_blank" rel="noopener noreferrer">
+            <span class="tg-icon-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </span>
+            <span>قناة التلكرام</span>
+          </a>
           <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029VbENPSg7DAWuaAzata2n" target="_blank" rel="noopener noreferrer">
             <span class="wa-icon-badge" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
@@ -1104,7 +1105,6 @@
   <script>
     const STORAGE_KEY = "pronouns_encyclopedia_exams_v3";
 
-    /* --- Web Audio API Celebratory Sound Effects --- */
     let sharedAudioCtx = null;
 
     function getAudioContext() {
@@ -1125,17 +1125,14 @@
         if (!ctx) return;
         const now = ctx.currentTime;
         const notes = [587.33, 739.99, 880.0, 1174.66];
-
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = i % 2 === 0 ? "sine" : "triangle";
           osc.frequency.setValueAtTime(freq, now + i * 0.065);
-
           gain.gain.setValueAtTime(0.0001, now + i * 0.065);
           gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.065 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 0.38);
-
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + i * 0.065);
@@ -1157,25 +1154,20 @@
           { freq: 783.99, time: 0.62, dur: 0.18 },
           { freq: 1046.50, time: 0.80, dur: 0.85 }
         ];
-
         fanfare.forEach((step) => {
           const osc = ctx.createOscillator();
           const subOsc = ctx.createOscillator();
           const gain = ctx.createGain();
-
           osc.type = "triangle";
           subOsc.type = "sine";
           osc.frequency.setValueAtTime(step.freq, now + step.time);
           subOsc.frequency.setValueAtTime(step.freq * 1.5, now + step.time);
-
           gain.gain.setValueAtTime(0.0001, now + step.time);
           gain.gain.exponentialRampToValueAtTime(0.16, now + step.time + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + step.time + step.dur);
-
           osc.connect(gain);
           subOsc.connect(gain);
           gain.connect(ctx.destination);
-
           osc.start(now + step.time);
           subOsc.start(now + step.time);
           osc.stop(now + step.time + step.dur + 0.04);
@@ -1184,7 +1176,6 @@
       } catch (e) {}
     }
 
-    /* --- Colorful Confetti Engine --- */
     const confettiCanvas = document.getElementById("confettiCanvas");
     const confettiCtx = confettiCanvas.getContext("2d");
     const CONFETTI_COLORS = [
@@ -1211,9 +1202,7 @@
         originY = window.innerHeight * 0.45,
         spreadFullScreen = false
       } = options;
-
       const now = performance.now();
-
       for (let i = 0; i < count; i++) {
         const startX = spreadFullScreen
           ? Math.random() * window.innerWidth
@@ -1221,14 +1210,12 @@
         const startY = spreadFullScreen
           ? -20 - Math.random() * (window.innerHeight * 0.45)
           : originY + (Math.random() - 0.5) * 60;
-
         const angle = spreadFullScreen
           ? Math.PI * 0.5 + (Math.random() - 0.5) * 0.85
           : -Math.PI * 0.5 + (Math.random() - 0.5) * 2.2;
         const speed = spreadFullScreen
           ? 3.2 + Math.random() * 5.8
           : 4.5 + Math.random() * 7.5;
-
         confettiParticles.push({
           x: startX,
           y: startY,
@@ -1246,7 +1233,6 @@
           lifeMs: durationMs
         });
       }
-
       if (!confettiAnimId) {
         confettiAnimId = requestAnimationFrame(renderConfettiFrame);
       }
@@ -1260,61 +1246,34 @@
         originX = rect.left + rect.width * 0.5;
         originY = rect.top + rect.height * 0.5;
       }
-      spawnConfettiBurst({
-        count: 90,
-        durationMs: 2000,
-        originX,
-        originY,
-        spreadFullScreen: false
-      });
+      spawnConfettiBurst({ count: 90, durationMs: 2000, originX, originY, spreadFullScreen: false });
     }
 
     function launchFullScoreConfetti() {
-      spawnConfettiBurst({
-        count: 260,
-        durationMs: 4200,
-        spreadFullScreen: true
-      });
+      spawnConfettiBurst({ count: 260, durationMs: 4200, spreadFullScreen: true });
       setTimeout(() => {
-        spawnConfettiBurst({
-          count: 180,
-          durationMs: 3600,
-          originX: window.innerWidth * 0.2,
-          originY: window.innerHeight * 0.35,
-          spreadFullScreen: false
-        });
-        spawnConfettiBurst({
-          count: 180,
-          durationMs: 3600,
-          originX: window.innerWidth * 0.8,
-          originY: window.innerHeight * 0.35,
-          spreadFullScreen: false
-        });
+        spawnConfettiBurst({ count: 180, durationMs: 3600, originX: window.innerWidth * 0.2, originY: window.innerHeight * 0.35, spreadFullScreen: false });
+        spawnConfettiBurst({ count: 180, durationMs: 3600, originX: window.innerWidth * 0.8, originY: window.innerHeight * 0.35, spreadFullScreen: false });
       }, 280);
     }
 
     function renderConfettiFrame(now) {
       confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-
       confettiParticles = confettiParticles.filter((p) => {
         const elapsed = now - p.createdAt;
         if (elapsed >= p.lifeMs) return false;
-
         p.vx *= p.drag;
         p.vy = p.vy * p.drag + p.gravity;
         p.x += p.vx;
         p.y += p.vy;
         p.rotation += p.rotSpeed;
-
         const remainingRatio = Math.max(0, 1 - elapsed / p.lifeMs);
         const alpha = remainingRatio < 0.25 ? remainingRatio / 0.25 : 1;
-
         confettiCtx.save();
         confettiCtx.globalAlpha = alpha;
         confettiCtx.translate(p.x, p.y);
         confettiCtx.rotate(p.rotation);
         confettiCtx.fillStyle = p.color;
-
         if (p.shape === "circle") {
           confettiCtx.beginPath();
           confettiCtx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
@@ -1322,11 +1281,9 @@
         } else {
           confettiCtx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
         }
-
         confettiCtx.restore();
         return true;
       });
-
       if (confettiParticles.length > 0) {
         confettiAnimId = requestAnimationFrame(renderConfettiFrame);
       } else {
@@ -1334,7 +1291,6 @@
       }
     }
 
-    /* --- 5 Exams Data (100 Questions Total) --- */
     const EXAMS_DATA = [
       {
         id: 1,
@@ -1343,206 +1299,26 @@
         color: "#1d4ed8",
         iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8"></path><path d="M8 11h6"></path></svg>`,
         questions: [
-          {
-            q: "يستتر الضمير وجوباً تقديره (أنا) في:",
-            options: [
-              "الفعل المضارع المبدوء بياء الغائب",
-              "الفعل المضارع المبدوء بهمزة المتكلم",
-              "الفعل المضارع المبدوء بنون",
-              "الفعل المضارع المبدوء بتاء"
-            ],
-            correct: 1
-          },
-          {
-            q: "الضمير المتصل في الفعل «ضَرَبَهُ» يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "حرف جر"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «إيّاها قَصَدْتُ بِالكَلاَمِ»، الضمير (إيّاها) هو:",
-            options: [
-              "ضمير منفصل للمفرد المذكر الغائب",
-              "ضمير منفصل للمفرد المذكر المخاطب",
-              "ضمير منفصل للمفرد المؤنث المخاطب",
-              "ضمير منفصل للمفرد المؤنث الغائب"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «إيّانا حَفِظَ اللَّهُ»، إعراب (إيّانا) هو:",
-            options: [
-              "فاعل مرفوع",
-              "ضمير نصب منفصل مبني في محل نصب مفعول به مقدم",
-              "مبتدأ مرفوع",
-              "مضاف إليه مجرور"
-            ],
-            correct: 1
-          },
-          {
-            q: "أيٌّ من الجمل التالية يحتوي على ضمير نصب منفصل؟",
-            options: [
-              "«أَنْتَ تَكْتُبُ»",
-              "«هُوَ يَقْرَأُ»",
-              "«إيّاكَ نَسْتَعِينُ»",
-              "«نَحْنُ نَعْمَلُ»"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «إيّاكِ أَخْبَرْتُ بِالخَبَرِ»، (إيّاكِ) في محل:",
-            options: [
-              "رفع فاعل",
-              "جر مضاف إليه",
-              "رفع مبتدأ",
-              "نصب مفعول به مقدم"
-            ],
-            correct: 3
-          },
-          {
-            q: "الضمير المتصل في الفعل «كَتَبْتُ» يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "تاء التأنيث لا محل لها من الإعراب"
-            ],
-            correct: 1
-          },
-          {
-            q: "الضمير المتصل في الاسم «كِتَابُهُ جميلٌ» الضمير في الجملة يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "مبتدأ مرفوع"
-            ],
-            correct: 2
-          },
-          {
-            q: "يستتر الضمير وجوباً تقديره (نحنُ) في:",
-            options: [
-              "الفعل المضارع المبدوء بهمزة المتكلم",
-              "الفعل المضارع المبدوء بياء الغائب",
-              "الفعل المضارع المبدوء بتاء",
-              "الفعل المضارع المبدوء بنون"
-            ],
-            correct: 3
-          },
-          {
-            q: "يستتر الضمير وجوباً تقديره (أنتَ) في:",
-            options: [
-              "الفعل المضارع المبدوء بالياء",
-              "فعل الأمر للمفرد المذكر والمضارع المبدوء بتاء الخطاب للمفرد المذكر",
-              "الفعل الماضي المتصل بتاء التأنيث",
-              "الحرف الناسخ"
-            ],
-            correct: 1
-          },
-          {
-            q: "أي الجمل التالية فيها ضمير مستتر؟:",
-            options: [
-              "كَتَبْتُ الدرس صباحًا.",
-              "كتبنا الدرس مساءً.",
-              "فاطمةُ كَتَبتِ الدرسَ.",
-              "الطلابُ يكتبونَ الدرس."
-            ],
-            correct: 2
-          },
-          {
-            q: "في قول الشاعر: «إِذَا أَنْتَ لَمْ تَعْصِ الهَوَى قَادَكَ الهَوَى ... إِلَى بَعْضِ مَا فِيهِ مَهَانَةُ نَفْسِكَ»، إعراب (الكاف) في «قَادَكَ، نفسكَ» هو:",
-            options: [
-              "في (قادَكَ) مضاف إليه، وفي (نَفْسِكَ) مفعول به.",
-              "في (قادَكَ) فاعل، وفي (نَفْسِكَ) مضاف إليه.",
-              "في (قادَكَ) مفعول به، وفي (نَفْسِكَ) مضاف إليه.",
-              "جميع الأجوبة السابقة خاطئة"
-            ],
-            correct: 2
-          },
-          {
-            q: "أيٌّ من الضمائر المتصلة الآتية من ضمائر الرفع؟",
-            options: [
-              "هاء الغيبة",
-              "كاف الخطاب",
-              "نون النسوة",
-              "ياء المتكلم"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «أَقْرَأُ الكِتَابَ»، فاعل الفعل (أقرأ):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "اسم ظاهر (الكتاب)",
-              "ضمير متصل"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «نَسْعَى لِلْمَجْدِ»، فاعل الفعل (نسعى):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هم)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير متصل",
-              "ضمير مستتر وجوباً تقديره (نحنُ)"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «اِحْفَظْ وَاجِبَكَ»، فاعل الفعل (احفظ):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (نحنُ)",
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "جميع الإجابات السابقة خاطئة",
-              "ضمير مستتر وجوباً تقديره (أنا)"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «سَلَّمْتُ عَلَيْهِ»، (الهاء) تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر بحرف الجر",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "مبتدأ مرفوع"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «عَلِيٌّ يَشْرَحُ الدَّرْسَ»، فاعل الفعل (يشرح):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنت)",
-              "ضمير مستتر جوازاً تقديره (هُوَ)",
-              "عليٌ"
-            ],
-            correct: 2
-          },
-          {
-            q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (اقرأْ):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنتَ)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير متصل"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (خَلَقَ):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "الذي",
-              "ضمير مستتر جوازاً تقديره (هُوَ)"
-            ],
-            correct: 3
-          }
+          { q: "يستتر الضمير وجوباً تقديره (أنا) في:", options: ["الفعل المضارع المبدوء بياء الغائب", "الفعل المضارع المبدوء بهمزة المتكلم", "الفعل المضارع المبدوء بنون", "الفعل المضارع المبدوء بتاء"], correct: 1 },
+          { q: "الضمير المتصل في الفعل «ضَرَبَهُ» يُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "حرف جر"], correct: 2 },
+          { q: "في جملة: «إيّاها قَصَدْتُ بِالكَلاَمِ»، الضمير (إيّاها) هو:", options: ["ضمير منفصل للمفرد المذكر الغائب", "ضمير منفصل للمفرد المذكر المخاطب", "ضمير منفصل للمفرد المؤنث المخاطب", "ضمير منفصل للمفرد المؤنث الغائب"], correct: 3 },
+          { q: "في جملة: «إيّانا حَفِظَ اللَّهُ»، إعراب (إيّانا) هو:", options: ["فاعل مرفوع", "ضمير نصب منفصل مبني في محل نصب مفعول به مقدم", "مبتدأ مرفوع", "مضاف إليه مجرور"], correct: 1 },
+          { q: "أيٌّ من الجمل التالية يحتوي على ضمير نصب منفصل؟", options: ["«أَنْتَ تَكْتُبُ»", "«هُوَ يَقْرَأُ»", "«إيّاكَ نَسْتَعِينُ»", "«نَحْنُ نَعْمَلُ»"], correct: 2 },
+          { q: "في جملة: «إيّاكِ أَخْبَرْتُ بِالخَبَرِ»، (إيّاكِ) في محل:", options: ["رفع فاعل", "جر مضاف إليه", "رفع مبتدأ", "نصب مفعول به مقدم"], correct: 3 },
+          { q: "الضمير المتصل في الفعل «كَتَبْتُ» يُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "تاء التأنيث لا محل لها من الإعراب"], correct: 1 },
+          { q: "الضمير المتصل في الاسم «كِتَابُهُ جميلٌ» الضمير في الجملة يُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "مبتدأ مرفوع"], correct: 2 },
+          { q: "يستتر الضمير وجوباً تقديره (نحنُ) في:", options: ["الفعل المضارع المبدوء بهمزة المتكلم", "الفعل المضارع المبدوء بياء الغائب", "الفعل المضارع المبدوء بتاء", "الفعل المضارع المبدوء بنون"], correct: 3 },
+          { q: "يستتر الضمير وجوباً تقديره (أنتَ) في:", options: ["الفعل المضارع المبدوء بالياء", "فعل الأمر للمفرد المذكر والمضارع المبدوء بتاء الخطاب للمفرد المذكر", "الفعل الماضي المتصل بتاء التأنيث", "الحرف الناسخ"], correct: 1 },
+          { q: "أي الجمل التالية فيها ضمير مستتر؟:", options: ["كَتَبْتُ الدرس صباحًا.", "كتبنا الدرس مساءً.", "فاطمةُ كَتَبتِ الدرسَ.", "الطلابُ يكتبونَ الدرس."], correct: 2 },
+          { q: "في قول الشاعر: «إِذَا أَنْتَ لَمْ تَعْصِ الهَوَى قَادَكَ الهَوَى ... إِلَى بَعْضِ مَا فِيهِ مَهَانَةُ نَفْسِكَ»، إعراب (الكاف) في «قَادَكَ، نفسكَ» هو:", options: ["في (قادَكَ) مضاف إليه، وفي (نَفْسِكَ) مفعول به.", "في (قادَكَ) فاعل، وفي (نَفْسِكَ) مضاف إليه.", "في (قادَكَ) مفعول به، وفي (نَفْسِكَ) مضاف إليه.", "جميع الأجوبة السابقة خاطئة"], correct: 2 },
+          { q: "أيٌّ من الضمائر المتصلة الآتية من ضمائر الرفع؟", options: ["هاء الغيبة", "كاف الخطاب", "نون النسوة", "ياء المتكلم"], correct: 2 },
+          { q: "في جملة: «أَقْرَأُ الكِتَابَ»، فاعل الفعل (أقرأ):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنا)", "اسم ظاهر (الكتاب)", "ضمير متصل"], correct: 1 },
+          { q: "في جملة: «نَسْعَى لِلْمَجْدِ»، فاعل الفعل (نسعى):", options: ["ضمير مستتر جوازاً تقديره (هم)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير متصل", "ضمير مستتر وجوباً تقديره (نحنُ)"], correct: 3 },
+          { q: "في جملة: «اِحْفَظْ وَاجِبَكَ»، فاعل الفعل (احفظ):", options: ["ضمير مستتر وجوباً تقديره (نحنُ)", "ضمير مستتر جوازاً تقديره (هو)", "جميع الإجابات السابقة خاطئة", "ضمير مستتر وجوباً تقديره (أنا)"], correct: 2 },
+          { q: "في جملة: «سَلَّمْتُ عَلَيْهِ»، (الهاء) تُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر بحرف الجر", "ضمير متصل مبني في محل رفع فاعل", "مبتدأ مرفوع"], correct: 1 },
+          { q: "في جملة: «عَلِيٌّ يَشْرَحُ الدَّرْسَ»، فاعل الفعل (يشرح):", options: ["ضمير مستتر وجوباً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنت)", "ضمير مستتر جوازاً تقديره (هُوَ)", "عليٌ"], correct: 2 },
+          { q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (اقرأْ):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنتَ)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير متصل"], correct: 1 },
+          { q: "في قوله تعالى: «وَاقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ»، فاعل (خَلَقَ):", options: ["ضمير مستتر وجوباً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنا)", "الذي", "ضمير مستتر جوازاً تقديره (هُوَ)"], correct: 3 }
         ]
       },
       {
@@ -1552,206 +1328,26 @@
         color: "#6d28d9",
         iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
         questions: [
-          {
-            q: "ياء المخاطبة هي ضمير يدل على:",
-            options: [
-              "المتكلم المفرد",
-              "المخاطب المفرد المذكر",
-              "المخاطبة المفردة المؤنثة",
-              "الغائبة المفردة المؤنثة"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «زَيْنَبُ تَطْبُخُ الطَّعَامَ»، فاعل الفعل (تطبخ):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (هي)",
-              "ضمير مستتر جوازاً تقديره (هِيَ)",
-              "ضمير مستتر وجوباً تقديره (أنتِ)",
-              "زينبُ"
-            ],
-            correct: 1
-          },
-          {
-            q: "إعراب ياء المخاطبة في الفعل المضارع وفعل الأمر هو:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "حرف تأنيث لا محل له من الإعراب",
-              "ضمير متصل مبني في محل رفع فاعل"
-            ],
-            correct: 3
-          },
-          {
-            q: "إعراب ياء المتكلم إذا اتصلت بالفعل التام هي:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "جميع الاختيارات السابقة خاطئة"
-            ],
-            correct: 1
-          },
-          {
-            q: "إعراب ياء المتكلم إذا اتصلت بالاسم هي:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "خبر مرفوع"
-            ],
-            correct: 2
-          },
-          {
-            q: "أما في قوله تعالى: «يَا مَرْيَمُ اقْنُتِي لِرَبِّكِ»، فالياء في «اقْنُتِي» هي:",
-            options: [
-              "ياء المتكلم (في محل نصب مفعول به)",
-              "ياء المخاطبة (في محل رفع فاعل)",
-              "ياء المتكلم (في محل جر مضاف إليه)",
-              "حرف أصلي"
-            ],
-            correct: 1
-          },
-          {
-            q: "هل تتصل ياء المخاطبة بالفعل الماضي؟",
-            options: [
-              "نعم، تتصل بالماضي والمضارع والأمر",
-              "تتصل بالماضي فقط",
-              "لا تتصل",
-              "تتصل بالأسماء فقط"
-            ],
-            correct: 2
-          },
-          {
-            q: "إعراب ياء المتكلم إذا اتصلت بحرف الجر هي:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر بحرف الجر",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "مضاف إليه مجرور"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «اُكْتُبِي الدَّرْسَ يَا هِنْدُ»، الياء في (اكتبي) هي:",
-            options: [
-              "ياء المتكلم (في محل نصب مفعول به)",
-              "ياء المتكلم (في محل جر مضاف إليه)",
-              "حرف علة أصلي",
-              "ياء المخاطبة (في محل رفع فاعل)"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «أَكْرَمَنِي الأُسْتَاذُ»، الياء في (أكرمني) هي:",
-            options: [
-              "ياء المخاطبة (في محل رفع فاعل)",
-              "ياء المتكلم (في محل نصب مفعول به)",
-              "ياء المتكلم (في محل جر مضاف إليه)",
-              "فاعل مرفوع"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «كِتَابِي جَدِيدٌ»، الياء في (كتابي) هي:",
-            options: [
-              "ياء المخاطبة (في محل رفع فاعل)",
-              "ياء المتكلم (في محل نصب مفعول به)",
-              "خبر مرفوع",
-              "ياء المتكلم (في محل جر مضاف إليه)"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «جِئتُمْ إِلَيَّ البَارِحَةَ»، الياء في (إليّ) هي:",
-            options: [
-              "ياء المخاطبة (في محل رفع فاعل)",
-              "ياء المتكلم (في محل جر بحرف الجر)",
-              "ياء المتكلم (في محل نصب مفعول به)",
-              "مبتدأ مرفوع"
-            ],
-            correct: 1
-          },
-          {
-            q: "ما وظيفة (النون) في نحو: «أَكْرَمَنِي» و«يُعْطِينِي» و«لَيْتَنِي»؟",
-            options: [
-              "نون النسوة",
-              "علامة رفع (ثبوت النون)",
-              "نون الوقاية التي تقي الفعل أو الحرف من الكسر وتفصله عن ياء المتكلم",
-              "ضمير نصب متصل"
-            ],
-            correct: 2
-          },
-          {
-            q: "في قوله تعالى: «رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ»، الياء في «أَوْزِعْنِي» هي:",
-            options: [
-              "ياء المخاطبة (في محل رفع فاعل)",
-              "ياء المتكلم (في محل جر مضاف إليه)",
-              "فاعل مرفوع",
-              "ياء المتكلم (في محل نصب مفعول به)"
-            ],
-            correct: 3
-          },
-          {
-            q: "هل تتصل ياء المتكلم بالاسم والفعل والحرف؟",
-            options: [
-              "لا، تتصل بالفعل فقط",
-              "نعم، تتصل بالثلاثة",
-              "تتصل بالاسم فقط",
-              "تتصل بالحرف فقط"
-            ],
-            correct: 1
-          },
-          {
-            q: "«سَاعِدِينِي يَا أُخْتِي فِي عَمَلِي» الياء الأولى في «سَاعِدِينِي» هي:",
-            options: [
-              "ياء المتكلم (مفعول به)",
-              "مضاف إليه",
-              "ياء المخاطبة (فاعل)",
-              "ياء من أصل الفعل"
-            ],
-            correct: 2
-          },
-          {
-            q: "في كلمة «سَاعِدِينِي» في السؤال السابق، الياء الثانية المتصلة بالنون هي:",
-            options: [
-              "ياء المخاطبة (فاعل)",
-              "مضاف إليه",
-              "حرف جر",
-              "ياء المتكلم (مفعول به)"
-            ],
-            correct: 3
-          },
-          {
-            q: "في قولنا: «إِنَّنِي أُحِبُّ العِلْمَ»، الياء في الجملة السابقة هي:",
-            options: [
-              "ياء المخاطبة في محل رفع فاعل",
-              "ياء المتكلم في محل نصب اسم إنّ",
-              "ياء المتكلم في محل جر مضاف إليه",
-              "فاعل مرفوع"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قولنا: «لَعَلَّنِي أَنْجَحُ»، الياء هي:",
-            options: [
-              "ياء المخاطبة في محل رفع فاعل",
-              "ياء المتكلم في محل جر",
-              "خبر مرفوع",
-              "ياء المتكلم في محل نصب اسم لعلّ"
-            ],
-            correct: 3
-          },
-          {
-            q: "الفارق الجوهري بين ياء المتكلم وياء المخاطبة من حيث المحل الإعرابي مع الفعل المضارع هو:",
-            options: [
-              "كلاهما يعربان فاعلاً دائماً",
-              "ياء المتكلم تعرب في محل نصب مفعول به؛ وياء المخاطبة تعرب في محل رفع فاعل",
-              "كلاهما يعربان مفعولاً به دائماً",
-              "جميع الاختيارات السابقة خاطئة"
-            ],
-            correct: 1
-          }
+          { q: "ياء المخاطبة هي ضمير يدل على:", options: ["المتكلم المفرد", "المخاطب المفرد المذكر", "المخاطبة المفردة المؤنثة", "الغائبة المفردة المؤنثة"], correct: 2 },
+          { q: "في جملة: «زَيْنَبُ تَطْبُخُ الطَّعَامَ»، فاعل الفعل (تطبخ):", options: ["ضمير مستتر وجوباً تقديره (هي)", "ضمير مستتر جوازاً تقديره (هِيَ)", "ضمير مستتر وجوباً تقديره (أنتِ)", "زينبُ"], correct: 1 },
+          { q: "إعراب ياء المخاطبة في الفعل المضارع وفعل الأمر هو:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "حرف تأنيث لا محل له من الإعراب", "ضمير متصل مبني في محل رفع فاعل"], correct: 3 },
+          { q: "إعراب ياء المتكلم إذا اتصلت بالفعل التام هي:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "جميع الاختيارات السابقة خاطئة"], correct: 1 },
+          { q: "إعراب ياء المتكلم إذا اتصلت بالاسم هي:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "خبر مرفوع"], correct: 2 },
+          { q: "أما في قوله تعالى: «يَا مَرْيَمُ اقْنُتِي لِرَبِّكِ»، فالياء في «اقْنُتِي» هي:", options: ["ياء المتكلم (في محل نصب مفعول به)", "ياء المخاطبة (في محل رفع فاعل)", "ياء المتكلم (في محل جر مضاف إليه)", "حرف أصلي"], correct: 1 },
+          { q: "هل تتصل ياء المخاطبة بالفعل الماضي؟", options: ["نعم، تتصل بالماضي والمضارع والأمر", "تتصل بالماضي فقط", "لا تتصل", "تتصل بالأسماء فقط"], correct: 2 },
+          { q: "إعراب ياء المتكلم إذا اتصلت بحرف الجر هي:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر بحرف الجر", "ضمير متصل مبني في محل رفع فاعل", "مضاف إليه مجرور"], correct: 1 },
+          { q: "في جملة: «اُكْتُبِي الدَّرْسَ يَا هِنْدُ»، الياء في (اكتبي) هي:", options: ["ياء المتكلم (في محل نصب مفعول به)", "ياء المتكلم (في محل جر مضاف إليه)", "حرف علة أصلي", "ياء المخاطبة (في محل رفع فاعل)"], correct: 3 },
+          { q: "في جملة: «أَكْرَمَنِي الأُسْتَاذُ»، الياء في (أكرمني) هي:", options: ["ياء المخاطبة (في محل رفع فاعل)", "ياء المتكلم (في محل نصب مفعول به)", "ياء المتكلم (في محل جر مضاف إليه)", "فاعل مرفوع"], correct: 1 },
+          { q: "في جملة: «كِتَابِي جَدِيدٌ»، الياء في (كتابي) هي:", options: ["ياء المخاطبة (في محل رفع فاعل)", "ياء المتكلم (في محل نصب مفعول به)", "خبر مرفوع", "ياء المتكلم (في محل جر مضاف إليه)"], correct: 3 },
+          { q: "في جملة: «جِئتُمْ إِلَيَّ البَارِحَةَ»، الياء في (إليّ) هي:", options: ["ياء المخاطبة (في محل رفع فاعل)", "ياء المتكلم (في محل جر بحرف الجر)", "ياء المتكلم (في محل نصب مفعول به)", "مبتدأ مرفوع"], correct: 1 },
+          { q: "ما وظيفة (النون) في نحو: «أَكْرَمَنِي» و«يُعْطِينِي» و«لَيْتَنِي»؟", options: ["نون النسوة", "علامة رفع (ثبوت النون)", "نون الوقاية التي تقي الفعل أو الحرف من الكسر وتفصله عن ياء المتكلم", "ضمير نصب متصل"], correct: 2 },
+          { q: "في قوله تعالى: «رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ»، الياء في «أَوْزِعْنِي» هي:", options: ["ياء المخاطبة (في محل رفع فاعل)", "ياء المتكلم (في محل جر مضاف إليه)", "فاعل مرفوع", "ياء المتكلم (في محل نصب مفعول به)"], correct: 3 },
+          { q: "هل تتصل ياء المتكلم بالاسم والفعل والحرف؟", options: ["لا، تتصل بالفعل فقط", "نعم، تتصل بالثلاثة", "تتصل بالاسم فقط", "تتصل بالحرف فقط"], correct: 1 },
+          { q: "«سَاعِدِينِي يَا أُخْتِي فِي عَمَلِي» الياء الأولى في «سَاعِدِينِي» هي:", options: ["ياء المتكلم (مفعول به)", "مضاف إليه", "ياء المخاطبة (فاعل)", "ياء من أصل الفعل"], correct: 2 },
+          { q: "في كلمة «سَاعِدِينِي» في السؤال السابق، الياء الثانية المتصلة بالنون هي:", options: ["ياء المخاطبة (فاعل)", "مضاف إليه", "حرف جر", "ياء المتكلم (مفعول به)"], correct: 3 },
+          { q: "في قولنا: «إِنَّنِي أُحِبُّ العِلْمَ»، الياء في الجملة السابقة هي:", options: ["ياء المخاطبة في محل رفع فاعل", "ياء المتكلم في محل نصب اسم إنّ", "ياء المتكلم في محل جر مضاف إليه", "فاعل مرفوع"], correct: 1 },
+          { q: "في قولنا: «لَعَلَّنِي أَنْجَحُ»، الياء هي:", options: ["ياء المخاطبة في محل رفع فاعل", "ياء المتكلم في محل جر", "خبر مرفوع", "ياء المتكلم في محل نصب اسم لعلّ"], correct: 3 },
+          { q: "الفارق الجوهري بين ياء المتكلم وياء المخاطبة من حيث المحل الإعرابي مع الفعل المضارع هو:", options: ["كلاهما يعربان فاعلاً دائماً", "ياء المتكلم تعرب في محل نصب مفعول به؛ وياء المخاطبة تعرب في محل رفع فاعل", "كلاهما يعربان مفعولاً به دائماً", "جميع الاختيارات السابقة خاطئة"], correct: 1 }
         ]
       },
       {
@@ -1761,206 +1357,26 @@
         color: "#047857",
         iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
         questions: [
-          {
-            q: "الضمير (نا) المتكلمين إذا إتصل بالفعل يعرب في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل أو نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع فاعل"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قول الشاعر: «أَقُولُ لَهُ وَقَدْ جَاوَزْتُ حَدِّي .. أَخِي وَأَخِي وَإِنْ كَانَ المُعَاتِبُ» فاعل الفعل (أقولُ):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير متصل",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "اسم ظاهر"
-            ],
-            correct: 2
-          },
-          {
-            q: "الضمير (نا) المتصل بالفعل المحتوي على التاء المتحركة (تَ) يُعرب في محل:",
-            options: [
-              "رفع فاعل",
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع مبتدأ"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «حَفِظْنَا القُرْآن»، الضمير (نا) يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل رفع خبر"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «حَفِظَنَا اللَّهُ»، الضمير (نا) يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "فاعل مرفوع"
-            ],
-            correct: 2
-          },
-          {
-            q: "في قوله تعالى: «رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً»، (نا) في «آتِنَا» تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "جميع الاختيارات السابقة خاطئة"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «فَتَحْنَا» تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "نائب فاعل مرفوع"
-            ],
-            correct: 2
-          },
-          {
-            q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «إِنَّا» تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب اسم إنّ",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير منفصل مبني في محل رفع مبتدأ"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «أَكْرَمْنَا الضُّيُوفَ»، (نا) في محل:",
-            options: [
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع مبتدأ",
-              "رفع فاعل"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «يُكْرَمَنَا المُدِيرُ»، (نا) في محل:",
-            options: [
-              "رفع فاعل",
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع نائب فاعل"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «مَدْرَسَتُنَا جَمِيلَةٌ»، (نا) في محل:",
-            options: [
-              "رفع فاعل",
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع مبتدأ"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «لَنَا أَهْدَافٌ عَظِيمَةٌ»، (نا) في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل",
-              "رفع مبتدأ",
-              "جر بحرف الجر"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «كُنَّا صَادِقِينَ»، (نا) تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب خبر كان",
-              "ضمير متصل مبني في محل رفع اسم كان",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قول الشاعر: «وَلَقَدْ مَرَرْنَا عَلَى دِيَارِ أَحِبَّتِنَا .. فَشَكَتْ إِلَيْنَا حَالَهَا وَبَكَتْ» إعراب (نا) في «مَرَرْنَا»:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل رفع نائب فاعل"
-            ],
-            correct: 2
-          },
-          {
-            q: "في البيت السابق في كلمة «أَحِبَّتِنَا»، إعراب (نا):",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "خبر مرفوع"
-            ],
-            correct: 1
-          },
-          {
-            q: "في البيت السابق في كلمة «إِلَيْنَا»، إعراب (نا):",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل لا محل له من الإعراب",
-              "ضمير متصل مبني في محل جر بحرف الجر"
-            ],
-            correct: 3
-          },
-          {
-            q: "في البيت السابق، الأفعال «شكت، بكت»، فاعلها:",
-            options: [
-              "الضمير المتصل (التاء)",
-              "ضمير مستتر وجوباً",
-              "ضمير مستتر جوازًا",
-              "ديار"
-            ],
-            correct: 2
-          },
-          {
-            q: "إذا اتصلت (نا) بالفعل التالي: «كُرِّمْنَا»، فإنها تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل رفع نائب فاعل",
-              "ضمير متصل مبني في محل رفع فاعل"
-            ],
-            correct: 2
-          },
-          {
-            q: "في قولنا: «سَأَلَنَا الطَّالِبُ»، (نا) في محل:",
-            options: [
-              "رفع فاعل",
-              "جر مضاف إليه",
-              "جر بحرف الجر",
-              "نصب مفعول به"
-            ],
-            correct: 3
-          },
-          {
-            q: "في قولنا: «سَأَلْنَا الأُسْتَاذَ»، (نا) في محل:",
-            options: [
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع مبتدأ",
-              "رفع فاعل"
-            ],
-            correct: 3
-          }
+          { q: "الضمير (نا) المتكلمين إذا إتصل بالفعل يعرب في محل:", options: ["نصب مفعول به", "رفع فاعل أو نصب مفعول به", "جر مضاف إليه", "رفع فاعل"], correct: 1 },
+          { q: "في قول الشاعر: «أَقُولُ لَهُ وَقَدْ جَاوَزْتُ حَدِّي .. أَخِي وَأَخِي وَإِنْ كَانَ المُعَاتِبُ» فاعل الفعل (أقولُ):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير متصل", "ضمير مستتر وجوباً تقديره (أنا)", "اسم ظاهر"], correct: 2 },
+          { q: "الضمير (نا) المتصل بالفعل المحتوي على التاء المتحركة (تَ) يُعرب في محل:", options: ["رفع فاعل", "نصب مفعول به", "جر مضاف إليه", "رفع مبتدأ"], correct: 1 },
+          { q: "في جملة: «حَفِظْنَا القُرْآن»، الضمير (نا) يُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل رفع خبر"], correct: 1 },
+          { q: "في جملة: «حَفِظَنَا اللَّهُ»، الضمير (نا) يُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "فاعل مرفوع"], correct: 2 },
+          { q: "في قوله تعالى: «رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً»، (نا) في «آتِنَا» تُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "جميع الاختيارات السابقة خاطئة"], correct: 1 },
+          { q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «فَتَحْنَا» تُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل رفع فاعل", "نائب فاعل مرفوع"], correct: 2 },
+          { q: "في قوله تعالى: «إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا»، (نا) في «إِنَّا» تُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب اسم إنّ", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير منفصل مبني في محل رفع مبتدأ"], correct: 1 },
+          { q: "في جملة: «أَكْرَمْنَا الضُّيُوفَ»، (نا) في محل:", options: ["نصب مفعول به", "جر مضاف إليه", "رفع مبتدأ", "رفع فاعل"], correct: 3 },
+          { q: "في جملة: «يُكْرَمَنَا المُدِيرُ»، (نا) في محل:", options: ["رفع فاعل", "نصب مفعول به", "جر مضاف إليه", "رفع نائب فاعل"], correct: 1 },
+          { q: "في جملة: «مَدْرَسَتُنَا جَمِيلَةٌ»، (نا) في محل:", options: ["رفع فاعل", "نصب مفعول به", "جر مضاف إليه", "رفع مبتدأ"], correct: 2 },
+          { q: "في جملة: «لَنَا أَهْدَافٌ عَظِيمَةٌ»، (نا) في محل:", options: ["نصب مفعول به", "رفع فاعل", "رفع مبتدأ", "جر بحرف الجر"], correct: 3 },
+          { q: "في جملة: «كُنَّا صَادِقِينَ»، (نا) تُعرب:", options: ["ضمير متصل مبني في محل نصب خبر كان", "ضمير متصل مبني في محل رفع اسم كان", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل"], correct: 1 },
+          { q: "في قول الشاعر: «وَلَقَدْ مَرَرْنَا عَلَى دِيَارِ أَحِبَّتِنَا .. فَشَكَتْ إِلَيْنَا حَالَهَا وَبَكَتْ» إعراب (نا) في «مَرَرْنَا»:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل رفع نائب فاعل"], correct: 2 },
+          { q: "في البيت السابق في كلمة «أَحِبَّتِنَا»، إعراب (نا):", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "خبر مرفوع"], correct: 1 },
+          { q: "في البيت السابق في كلمة «إِلَيْنَا»، إعراب (نا):", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل لا محل له من الإعراب", "ضمير متصل مبني في محل جر بحرف الجر"], correct: 3 },
+          { q: "في البيت السابق، الأفعال «شكت، بكت»، فاعلها:", options: ["الضمير المتصل (التاء)", "ضمير مستتر وجوباً", "ضمير مستتر جوازًا", "ديار"], correct: 2 },
+          { q: "إذا اتصلت (نا) بالفعل التالي: «كُرِّمْنَا»، فإنها تُعرب:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل رفع نائب فاعل", "ضمير متصل مبني في محل رفع فاعل"], correct: 2 },
+          { q: "في قولنا: «سَأَلَنَا الطَّالِبُ»، (نا) في محل:", options: ["رفع فاعل", "جر مضاف إليه", "جر بحرف الجر", "نصب مفعول به"], correct: 3 },
+          { q: "في قولنا: «سَأَلْنَا الأُسْتَاذَ»، (نا) في محل:", options: ["نصب مفعول به", "جر مضاف إليه", "رفع مبتدأ", "رفع فاعل"], correct: 3 }
         ]
       },
       {
@@ -1970,206 +1386,26 @@
         color: "#b45309",
         iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="3" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="21"></line><line x1="3" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="21" y2="12"></line></svg>`,
         questions: [
-          {
-            q: "الضمير إذا اتصل بالاسم يُعرب دائماً:",
-            options: [
-              "ضميراً متصلاً مبنياً في محل رفع فاعل",
-              "ضميراً متصلاً مبنياً في محل جر مضاف إليه",
-              "ضميراً متصلاً مبنياً في محل نصب مفعول به",
-              "خبراً مرفوعاً"
-            ],
-            correct: 1
-          },
-          {
-            q: "الضمير إذا اتصل بـ «كانَ» وأخواتها من ضمائر الرفع يُعرب:",
-            options: [
-              "ضميراً متصلاً مبنياً في محل نصب خبر كان",
-              "ضميراً متصلاً مبنياً في محل رفع اسم كان (أو إحدى أخواتها)",
-              "ضميراً متصلاً مبنياً في محل نصب مفعول به",
-              "مضافاً إليه مجروراً"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «إِنَّهُمْ صَادِقُونَ»، الضمير (هُمْ) في الجملة السابقة يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "ضمير متصل مبني في محل نصب اسم إنّ",
-              "ضمير رفع منفصل"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «أَصْبَحْتُ نَشِيطاً»، الضمير (التاء) يُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب خبر أصبح",
-              "تاء التأنيث لا محل لها من الإعراب",
-              "ضمير متصل مبني في محل رفع اسم أصبح"
-            ],
-            correct: 3
-          },
-          {
-            q: "في قوله تعالى: «وَاللَّهُ خَلَقَكُمْ وَمَا تَعْمَلُونَ»، إعراب (كُمْ) في «خَلَقَكُمْ»:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "حرف خطاب فقط"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «رَبَّنَا»:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "مبتدأ مرفوع",
-              "ضمير متصل مبني في محل جر مضاف إليه"
-            ],
-            correct: 3
-          },
-          {
-            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «نَسِينَا»:",
-            options: [
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "مفعول مطلق منصوب"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «تُؤَاخِذْنَا»:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل جر مضاف إليه",
-              "نائب فاعل مرفوع",
-              "ضمير متصل مبني في محل نصب مفعول به"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «ذَهَبْتُ إِلَيْهِ»، الضمير (الهاء):",
-            options: [
-              "في محل نصب مفعول به",
-              "في محل جر بحرف الجر",
-              "في محل جر مضاف إليه",
-              "في محل رفع خبر"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ»، الضمير (الهاء) في «إِنَّهُ» في محل:",
-            options: [
-              "رفع",
-              "جر",
-              "نصب",
-              "لا محل له من الإعراب"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «كُرِّمَ الطُّلاّبُ»؛ لو قلنا: «كُرِّمُوا»، فـ (الواو) تُعرب:",
-            options: [
-              "ضمير متصل مبني في محل رفع فاعل",
-              "ضمير متصل مبني في محل رفع نائب فاعل",
-              "ضمير متصل مبني في محل نصب مفعول به",
-              "ضمير متصل مبني في محل جر مضاف إليه"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «لَهُمْ» في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل",
-              "جر مضاف إليه",
-              "جر بحرف الجر"
-            ],
-            correct: 3
-          },
-          {
-            q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «رَبُّهُمْ» في محل:",
-            options: [
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "رفع فاعل",
-              "جر بحرف الجر"
-            ],
-            correct: 1
-          },
-          {
-            q: "في قول الشاعر: «لَيْتَ الشَّبَابَ يَعُودُ يَوْماً فَأُخْبِرَهُ .. بِمَا فَعَلَ المَشِيبُ»؛ لو قلنا: «لَيْتَهُ يَعُودُ»، فالهاء في محل:",
-            options: [
-              "رفع فاعل",
-              "جر مضاف إليه",
-              "نصب اسم ليت",
-              "رفع مبتدأ"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «إنَّهم يَعْمَلُونَ»، الضمير (واو الجماعة) في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل",
-              "رفع خبر (إنّ)",
-              "رفع مبتدأ"
-            ],
-            correct: 1
-          },
-          {
-            q: "في جملة: «لَعَلَّكَ تَنْجَحُ فِي الامْتِحَانِ القَادِمِ»، عدد الضمائر في الجملة السابقة:",
-            options: [
-              "لا يوجد ضمير",
-              "ضمير واحد فقط",
-              "ثلاث ضمائر",
-              "ضميران"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «وَبِهِ نَسْتَعِينُ»، الضمير المتصل في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل",
-              "جر بحرف الجر",
-              "جر مضاف إليه"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «كِتَابُكَ مُفِيدٌ»، (الكاف) في محل:",
-            options: [
-              "نصب مفعول به",
-              "رفع فاعل",
-              "رفع خبر",
-              "جر مضاف إليه"
-            ],
-            correct: 3
-          },
-          {
-            q: "في جملة: «سَاعَدَهُ المُعَلِّم»، (الهاء) في محل:",
-            options: [
-              "رفع فاعل",
-              "جر مضاف إليه",
-              "نصب مفعول به",
-              "رفع مبتدأ"
-            ],
-            correct: 2
-          },
-          {
-            q: "في جملة: «مِنْكَ نَتَعَلَّمُ»، (الكاف) متصلة بـ:",
-            options: [
-              "لا يوجد ضمير متصل",
-              "حرف جر وهو في محل جر بحرف الجر",
-              "اسم وهو في محل جر مضاف إليه",
-              "حرف مشبه بالفعل"
-            ],
-            correct: 1
-          }
+          { q: "الضمير إذا اتصل بالاسم يُعرب دائماً:", options: ["ضميراً متصلاً مبنياً في محل رفع فاعل", "ضميراً متصلاً مبنياً في محل جر مضاف إليه", "ضميراً متصلاً مبنياً في محل نصب مفعول به", "خبراً مرفوعاً"], correct: 1 },
+          { q: "الضمير إذا اتصل بـ «كانَ» وأخواتها من ضمائر الرفع يُعرب:", options: ["ضميراً متصلاً مبنياً في محل نصب خبر كان", "ضميراً متصلاً مبنياً في محل رفع اسم كان (أو إحدى أخواتها)", "ضميراً متصلاً مبنياً في محل نصب مفعول به", "مضافاً إليه مجروراً"], correct: 1 },
+          { q: "في جملة: «إِنَّهُمْ صَادِقُونَ»، الضمير (هُمْ) في الجملة السابقة يُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب اسم إنّ", "ضمير رفع منفصل"], correct: 2 },
+          { q: "في جملة: «أَصْبَحْتُ نَشِيطاً»، الضمير (التاء) يُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب خبر أصبح", "تاء التأنيث لا محل لها من الإعراب", "ضمير متصل مبني في محل رفع اسم أصبح"], correct: 3 },
+          { q: "في قوله تعالى: «وَاللَّهُ خَلَقَكُمْ وَمَا تَعْمَلُونَ»، إعراب (كُمْ) في «خَلَقَكُمْ»:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "حرف خطاب فقط"], correct: 1 },
+          { q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «رَبَّنَا»:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "مبتدأ مرفوع", "ضمير متصل مبني في محل جر مضاف إليه"], correct: 3 },
+          { q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «نَسِينَا»:", options: ["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "مفعول مطلق منصوب"], correct: 1 },
+          { q: "في قوله تعالى: «رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا»، إعراب (نَا) في «تُؤَاخِذْنَا»:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "نائب فاعل مرفوع", "ضمير متصل مبني في محل نصب مفعول به"], correct: 3 },
+          { q: "في جملة: «ذَهَبْتُ إِلَيْهِ»، الضمير (الهاء):", options: ["في محل نصب مفعول به", "في محل جر بحرف الجر", "في محل جر مضاف إليه", "في محل رفع خبر"], correct: 1 },
+          { q: "في قوله تعالى: «إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ»، الضمير (الهاء) في «إِنَّهُ» في محل:", options: ["رفع", "جر", "نصب", "لا محل له من الإعراب"], correct: 2 },
+          { q: "في جملة: «كُرِّمَ الطُّلاّبُ»؛ لو قلنا: «كُرِّمُوا»، فـ (الواو) تُعرب:", options: ["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل رفع نائب فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه"], correct: 1 },
+          { q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «لَهُمْ» في محل:", options: ["نصب مفعول به", "رفع فاعل", "جر مضاف إليه", "جر بحرف الجر"], correct: 3 },
+          { q: "في قوله تعالى: «فَاسْتَجَابَ لَهُمْ رَبُّهُمْ»، الضمير (هُمْ) في «رَبُّهُمْ» في محل:", options: ["نصب مفعول به", "جر مضاف إليه", "رفع فاعل", "جر بحرف الجر"], correct: 1 },
+          { q: "في قول الشاعر: «لَيْتَ الشَّبَابَ يَعُودُ يَوْماً فَأُخْبِرَهُ .. بِمَا فَعَلَ المَشِيبُ»؛ لو قلنا: «لَيْتَهُ يَعُودُ»، فالهاء في محل:", options: ["رفع فاعل", "جر مضاف إليه", "نصب اسم ليت", "رفع مبتدأ"], correct: 2 },
+          { q: "في جملة: «إنَّهم يَعْمَلُونَ»، الضمير (واو الجماعة) في محل:", options: ["نصب مفعول به", "رفع فاعل", "رفع خبر (إنّ)", "رفع مبتدأ"], correct: 1 },
+          { q: "في جملة: «لَعَلَّكَ تَنْجَحُ فِي الامْتِحَانِ القَادِمِ»، عدد الضمائر في الجملة السابقة:", options: ["لا يوجد ضمير", "ضمير واحد فقط", "ثلاث ضمائر", "ضميران"], correct: 3 },
+          { q: "في جملة: «وَبِهِ نَسْتَعِينُ»، الضمير المتصل في محل:", options: ["نصب مفعول به", "رفع فاعل", "جر بحرف الجر", "جر مضاف إليه"], correct: 2 },
+          { q: "في جملة: «كِتَابُكَ مُفِيدٌ»، (الكاف) في محل:", options: ["نصب مفعول به", "رفع فاعل", "رفع خبر", "جر مضاف إليه"], correct: 3 },
+          { q: "في جملة: «سَاعَدَهُ المُعَلِّم»، (الهاء) في محل:", options: ["رفع فاعل", "جر مضاف إليه", "نصب مفعول به", "رفع مبتدأ"], correct: 2 },
+          { q: "في جملة: «مِنْكَ نَتَعَلَّمُ»، (الكاف) متصلة بـ:", options: ["لا يوجد ضمير متصل", "حرف جر وهو في محل جر بحرف الجر", "اسم وهو في محل جر مضاف إليه", "حرف مشبه بالفعل"], correct: 1 }
         ]
       },
       {
@@ -2179,206 +1415,26 @@
         color: "#be185d",
         iconSvg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
         questions: [
-          {
-            q: "1. في جملة: «مُحَمَّدٌ يَكْتُبُ الدَّرْسَ»، الضمير المستتر ؛ هل يصح وضع اسم ظاهر مكانه؟",
-            options: [
-              "لا يمكن، يمتنع مطلقاً",
-              "نعم، لأنه مستتر جوازًا.",
-              "نعم، ويُعرب الاسم الظاهر مفعولاً به",
-              "جميع الاختيارات السابقة خاطئة"
-            ],
-            correct: 1
-          },
-          {
-            q: "2. في جملة: «أَكْتُبُ الدَّرْسَ»، الفاعل ضمير مستتر ؛ هل يصح وضع اسم ظاهر مكانه؟",
-            options: [
-              "نعم، يصح دائماً",
-              "لا، يمتنع وضع الاسم الظاهر مكانه لأنه مستتر وجوبًا",
-              "يصح إذا كان منصوباً",
-              "جميع الاختيارات السابقة صحيحة"
-            ],
-            correct: 1
-          },
-          {
-            q: "3. في جملة: «الشَّمْسُ تُشْرِقُ صَبَاحاً»، تقدير الضمير المستتر في (تُشرق):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (هي)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر جوازاً تقديره (هِيَ)",
-              "ضمير مستتر وجوباً تقديره (أنتَ)"
-            ],
-            correct: 2
-          },
-          {
-            q: "4. في جملة: «نُحِبُّ العِلْمَ»، تقدير الضمير المستتر في الجملة السابقة هو:",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هم)",
-              "ضمير مستتر وجوباً تقديره (نحنُ)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر وجوباً تقديره (أنت)"
-            ],
-            correct: 1
-          },
-          {
-            q: "5. إعراب الضمير المستتر أينما ورد هو:",
-            options: [
-              "ضمير مستتر مبني في محل نصب",
-              "ضمير مستتر مبني في محل جر",
-              "جميع الإجابات السابقة صحيحة.",
-              "ضمير مستتر مبني في محل رفع"
-            ],
-            correct: 3
-          },
-          {
-            q: "6. في جملة: «اُدْرُسْ بِنَشَاطٍ»، الفاعل ضمير مستتر وجوباً تقديره (أنتَ)؛ هل يحلّ محله اسم ظاهر فاعل؟",
-            options: [
-              "نعم، يحلّ محله اسم ظاهر",
-              "لا، لأنه مستتر وجوباً ولا يصح إحلال الاسم الظاهر مكانه",
-              "يحلّ محله ضمير نصب منفصل",
-              "جميع الاختيارات السابقة صحيحة"
-            ],
-            correct: 1
-          },
-          {
-            q: "7. في جملة: «نَفْرَحُ بِالنَّجَاحِ»، الفاعل ضمير مستتر؛ هل يحلّ محله اسم ظاهر ؟",
-            options: [
-              "نعم، يحلّ محله اسم ظاهر",
-              "يحلّ محله حرف جر",
-              "لا، لأن الاستتار هنا واجب فلا يحلّ محله اسم ظاهر",
-              "جميع الاختيارات السابقة صحيحة"
-            ],
-            correct: 2
-          },
-          {
-            q: "8. في قوله تعالى: «وَقَالَ الَّذِينَ كَفَرُوا لَا تَسْمَعُوا لِهَذَا الْقُرْآنِ»؛ في الفعل: «قَالَ »، الفاعل:",
-            options: [
-              "ضمير مستتر جوازاً",
-              "اسم ظاهر",
-              "ضمير مستتر وجوباً",
-              "ضمير متصل"
-            ],
-            correct: 1
-          },
-          {
-            q: "9. في قول الشاعر: «تَقُولُ هِنْد وَقَدْ أَبْدَتْ مَحَاسِنَهَا--- هَلْ فِي الفُؤَادِ سِوَى حُبِّي لَهُ أَثَرُ؟ » فاعل (تقول):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هي)",
-              "ضمير مستتر وجوباً",
-              "اسم ظاهر",
-              "ضمير متصل"
-            ],
-            correct: 2
-          },
-          {
-            q: "10. إذا حذفنا الاسم الظاهر (هند) من قولنا: «تَقُولُ هِنْدٌ» فقلنا: «تَقُولُ» ، فإن الفاعل يصبح:",
-            options: [
-              "ضمير مستتر وجوباً تقديره (هي)",
-              "ضميراً مستتراً جوازاً تقديره (هِيَ)",
-              "ضميراً متصلاً",
-              "مفعولاً به"
-            ],
-            correct: 1
-          },
-          {
-            q: "11. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (إنّا) في محل:",
-            options: [
-              "رفع مبتدأ",
-              "نصب مفعول به",
-              "رفع فاعل",
-              "نصب اسم إنّ"
-            ],
-            correct: 3
-          },
-          {
-            q: "12. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (الهاء) في «أَنْزَلْنَاهُ» في محل:",
-            options: [
-              "رفع فاعل",
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "جر بحرف الجر"
-            ],
-            correct: 1
-          },
-          {
-            q: "13. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (نَا) في «أَنْزَلْنَاهُ» في محل:",
-            options: [
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "نصب اسم إنّ",
-              "رفع فاعل"
-            ],
-            correct: 3
-          },
-          {
-            q: "14. في قول الشاعر: «وَمَا أَنَا بِالَّذِي يَخْشَى المَنَايَا .. إِذَا نَزَلَ القَضَاءُ وَلَا يَخَافُ» فاعل (يخشى):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر جوازاً تقديره (هُوَ)",
-              "ضمير مستتر وجوباً تقديره (أنت)",
-              "المنايا"
-            ],
-            correct: 1
-          },
-          {
-            q: "15. في قول الشاعر: «لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ ... عَارٌ عَلَيْكَ إِذَا فَعَلْتَ عَظِيمُ» فاعل (تنهَ):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنتَ)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير الهاء المتصل الفعل."
-            ],
-            correct: 1
-          },
-          {
-            q: "16. في جملة: «اِسْمَعْ نَصِيحَةَ وَالِدَيْكَ»، فاعل (اسمع):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر وجوباً تقديره (أنتَ)",
-              "الضمير الكاف في كلمة (والديك)"
-            ],
-            correct: 2
-          },
-          {
-            q: "17. في جملة: «نَتَعَاوَنُ عَلَى الخَيْرِ»، فاعل (نتعاون):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هم)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "واو الجماعة المتصلة بالفعل",
-              "ضمير مستتر وجوباً تقديره (نحنُ)"
-            ],
-            correct: 3
-          },
-          {
-            q: "18. في جملة: «أَشْكُرُ اللَّهَ عَلَى نِعَمِهِ»، فاعل (أشكر):",
-            options: [
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (نحن)",
-              "ضمير مستتر وجوبًا تقديره (أنتَ)"
-            ],
-            correct: 0
-          },
-          {
-            q: "19. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، الياء في «زِدْنِي» في محل:",
-            options: [
-              "رفع فاعل",
-              "نصب مفعول به",
-              "جر مضاف إليه",
-              "جر بحرف الجر"
-            ],
-            correct: 1
-          },
-          {
-            q: "20. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، فاعل (قُلْ):",
-            options: [
-              "ضمير مستتر جوازاً تقديره (هو)",
-              "ضمير مستتر وجوباً تقديره (أنا)",
-              "ضمير مستتر وجوباً تقديره (أنتَ)",
-              "كلمة (رب)"
-            ],
-            correct: 2
-          }
+          { q: "1. في جملة: «مُحَمَّدٌ يَكْتُبُ الدَّرْسَ»، الضمير المستتر ؛ هل يصح وضع اسم ظاهر مكانه؟", options: ["لا يمكن، يمتنع مطلقاً", "نعم، لأنه مستتر جوازًا.", "نعم، ويُعرب الاسم الظاهر مفعولاً به", "جميع الاختيارات السابقة خاطئة"], correct: 1 },
+          { q: "2. في جملة: «أَكْتُبُ الدَّرْسَ»، الفاعل ضمير مستتر ؛ هل يصح وضع اسم ظاهر مكانه؟", options: ["نعم، يصح دائماً", "لا، يمتنع وضع الاسم الظاهر مكانه لأنه مستتر وجوبًا", "يصح إذا كان منصوباً", "جميع الاختيارات السابقة صحيحة"], correct: 1 },
+          { q: "3. في جملة: «الشَّمْسُ تُشْرِقُ صَبَاحاً»، تقدير الضمير المستتر في (تُشرق):", options: ["ضمير مستتر وجوباً تقديره (هي)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر جوازاً تقديره (هِيَ)", "ضمير مستتر وجوباً تقديره (أنتَ)"], correct: 2 },
+          { q: "4. في جملة: «نُحِبُّ العِلْمَ»، تقدير الضمير المستتر في الجملة السابقة هو:", options: ["ضمير مستتر جوازاً تقديره (هم)", "ضمير مستتر وجوباً تقديره (نحنُ)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر وجوباً تقديره (أنت)"], correct: 1 },
+          { q: "5. إعراب الضمير المستتر أينما ورد هو:", options: ["ضمير مستتر مبني في محل نصب", "ضمير مستتر مبني في محل جر", "جميع الإجابات السابقة صحيحة.", "ضمير مستتر مبني في محل رفع"], correct: 3 },
+          { q: "6. في جملة: «اُدْرُسْ بِنَشَاطٍ»، الفاعل ضمير مستتر وجوباً تقديره (أنتَ)؛ هل يحلّ محله اسم ظاهر فاعل؟", options: ["نعم، يحلّ محله اسم ظاهر", "لا، لأنه مستتر وجوباً ولا يصح إحلال الاسم الظاهر مكانه", "يحلّ محله ضمير نصب منفصل", "جميع الاختيارات السابقة صحيحة"], correct: 1 },
+          { q: "7. في جملة: «نَفْرَحُ بِالنَّجَاحِ»، الفاعل ضمير مستتر؛ هل يحلّ محله اسم ظاهر ؟", options: ["نعم، يحلّ محله اسم ظاهر", "يحلّ محله حرف جر", "لا، لأن الاستتار هنا واجب فلا يحلّ محله اسم ظاهر", "جميع الاختيارات السابقة صحيحة"], correct: 2 },
+          { q: "8. في قوله تعالى: «وَقَالَ الَّذِينَ كَفَرُوا لَا تَسْمَعُوا لِهَذَا الْقُرْآنِ»؛ في الفعل: «قَالَ »، الفاعل:", options: ["ضمير مستتر جوازاً", "اسم ظاهر", "ضمير مستتر وجوباً", "ضمير متصل"], correct: 1 },
+          { q: "9. في قول الشاعر: «تَقُولُ هِنْد وَقَدْ أَبْدَتْ مَحَاسِنَهَا--- هَلْ فِي الفُؤَادِ سِوَى حُبِّي لَهُ أَثَرُ؟ » فاعل (تقول):", options: ["ضمير مستتر جوازاً تقديره (هي)", "ضمير مستتر وجوباً", "اسم ظاهر", "ضمير متصل"], correct: 2 },
+          { q: "10. إذا حذفنا الاسم الظاهر (هند) من قولنا: «تَقُولُ هِنْدٌ» فقلنا: «تَقُولُ» ، فإن الفاعل يصبح:", options: ["ضمير مستتر وجوباً تقديره (هي)", "ضميراً مستتراً جوازاً تقديره (هِيَ)", "ضميراً متصلاً", "مفعولاً به"], correct: 1 },
+          { q: "11. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (إنّا) في محل:", options: ["رفع مبتدأ", "نصب مفعول به", "رفع فاعل", "نصب اسم إنّ"], correct: 3 },
+          { q: "12. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (الهاء) في «أَنْزَلْنَاهُ» في محل:", options: ["رفع فاعل", "نصب مفعول به", "جر مضاف إليه", "جر بحرف الجر"], correct: 1 },
+          { q: "13. في قوله تعالى: «إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ»، الضمير (نَا) في «أَنْزَلْنَاهُ» في محل:", options: ["نصب مفعول به", "جر مضاف إليه", "نصب اسم إنّ", "رفع فاعل"], correct: 3 },
+          { q: "14. في قول الشاعر: «وَمَا أَنَا بِالَّذِي يَخْشَى المَنَايَا .. إِذَا نَزَلَ القَضَاءُ وَلَا يَخَافُ» فاعل (يخشى):", options: ["ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر جوازاً تقديره (هُوَ)", "ضمير مستتر وجوباً تقديره (أنت)", "المنايا"], correct: 1 },
+          { q: "15. في قول الشاعر: «لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ ... عَارٌ عَلَيْكَ إِذَا فَعَلْتَ عَظِيمُ» فاعل (تنهَ):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنتَ)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير الهاء المتصل الفعل."], correct: 1 },
+          { q: "16. في جملة: «اِسْمَعْ نَصِيحَةَ وَالِدَيْكَ»، فاعل (اسمع):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر وجوباً تقديره (أنتَ)", "الضمير الكاف في كلمة (والديك)"], correct: 2 },
+          { q: "17. في جملة: «نَتَعَاوَنُ عَلَى الخَيْرِ»، فاعل (نتعاون):", options: ["ضمير مستتر جوازاً تقديره (هم)", "ضمير مستتر وجوباً تقديره (أنا)", "واو الجماعة المتصلة بالفعل", "ضمير مستتر وجوباً تقديره (نحنُ)"], correct: 3 },
+          { q: "18. في جملة: «أَشْكُرُ اللَّهَ عَلَى نِعَمِهِ»، فاعل (أشكر):", options: ["ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (نحن)", "ضمير مستتر وجوبًا تقديره (أنتَ)"], correct: 0 },
+          { q: "19. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، الياء في «زِدْنِي» في محل:", options: ["رفع فاعل", "نصب مفعول به", "جر مضاف إليه", "جر بحرف الجر"], correct: 1 },
+          { q: "20. في قوله تعالى: «وَقُلْ رَبِّ زِدْنِي عِلْمًا»، فاعل (قُلْ):", options: ["ضمير مستتر جوازاً تقديره (هو)", "ضمير مستتر وجوباً تقديره (أنا)", "ضمير مستتر وجوباً تقديره (أنتَ)", "كلمة (رب)"], correct: 2 }
         ]
       }
     ];
@@ -2658,7 +1714,6 @@
       if (!isLocked) {
         card.querySelectorAll("[data-opt-idx]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            // Lock selection immediately once chosen
             if (activeSession.answers[idx] !== null) return;
             const chosen = Number(btn.getAttribute("data-opt-idx"));
             activeSession.answers[idx] = chosen;
@@ -2765,7 +1820,6 @@
         const card = document.createElement("div");
         card.className = "q-card";
 
-        // Resolve correctIndex safely even for legacy saved entries
         const correctIdx = typeof item.correctIndex === "number" ? item.correctIndex : -1;
 
         const optsHtml = item.options
@@ -2815,7 +1869,6 @@
       });
     }
 
-    // Event Listeners
     document.getElementById("btnHome").addEventListener("click", () => {
       if (timerInterval) clearInterval(timerInterval);
       activeSession = null;
@@ -2904,3 +1957,9 @@
   </script>
 </body>
 </html>
+```[cite: 3]
+
+### ما تم دمجه وتعديله:
+* **استعادة جميع الاختبارات والأسئلة بالكامل:** جميع الاختبارات الـ 5 (100 سؤال) ومنطق المؤقت، قفل الإجابات، المجموع التراكمي، المؤثرات الصوتية، الألعاب النارية (Confetti)، الشهادة التقديرية، وتصحيح الأخطاء موجودة وتعمل الآن.
+* **الهيدر الجديد:** ألوان زرقاء وحمراء متداخلة مع خط منحني لامع أسفل الهيدر.
+* **زر قناة التلكرام:** تمت إضافته بجانب زر قناة الواتساب في الهيدر وفي صفحة الشهادة وفي صفحة مراجعة الأخطاء بالرابط `[https://t.me/sm_3rd](https://t.me/sm_3rd)`.
